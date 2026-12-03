@@ -110,6 +110,210 @@
       font-weight: 500;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .settings-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 38px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .settings-btn:hover,
+    .settings-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .settings-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .settings-dot.saved {
+      background-color: #16a34a;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .settings-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .settings-sub {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .settings-sub a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .settings-sub a:hover {
+      text-decoration: underline;
+    }
+
+    .settings-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .settings-close:hover {
+      color: var(--text);
+      background-color: var(--border);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settings-input {
+      flex: 1;
+      min-width: 220px;
+      height: 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      padding: 0 14px;
+      font-size: 0.9375rem;
+      color: var(--text);
+    }
+
+    .settings-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 0 16px;
+      height: 42px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .settings-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .settings-status {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* Inline Alert & Raw AI Output */
+    .inline-alert {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .inline-alert a {
+      color: var(--error-text);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .ai-output-section {
+      margin-bottom: 52px;
+    }
+
+    .raw-response-card {
+      background-color: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .raw-response-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
     /* Main Layout */
     .container {
       max-width: 960px;
@@ -835,8 +1039,19 @@
 
       .study-card,
       .summary-card,
-      .quiz-card {
+      .quiz-card,
+      .settings-panel,
+      .raw-response-card {
         padding: 20px 18px;
+      }
+
+      .settings-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .settings-input {
+        min-width: 0;
       }
     }
   </style>
@@ -853,11 +1068,53 @@
         </span>
         <span class="brand-name">Study Buddy</span>
       </a>
-      <span class="topbar-note">Clean study workspace</span>
+      <div class="topbar-actions">
+        <span class="topbar-note">Gemini 3.5 Flash Lite</span>
+        <button type="button" class="settings-btn" id="settings-toggle-btn" aria-expanded="false" aria-controls="settings-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+          <span class="settings-dot" id="settings-dot" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <section class="settings-panel hidden" id="settings-panel" aria-label="API Key Settings">
+      <div class="settings-header">
+        <div>
+          <h2 class="settings-title">Gemini API Key</h2>
+          <p class="settings-sub">
+            Get a free key from
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>
+          </p>
+        </div>
+        <button type="button" class="settings-close" id="settings-close-btn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="settings-row">
+        <input
+          type="password"
+          id="api-key-input"
+          class="settings-input"
+          placeholder="Paste your Gemini API key..."
+          autocomplete="off"
+        />
+        <button type="button" class="primary-btn" id="save-key-btn">Save key</button>
+        <button type="button" class="secondary-btn" id="clear-key-btn">Clear</button>
+      </div>
+      <div class="settings-meta">
+        <span>Your key stays in this browser only.</span>
+        <span class="settings-status" id="settings-status"></span>
+      </div>
+    </section>
     <section class="hero">
       <h1>Turn your notes into clear study sets</h1>
       <p>Paste class notes or upload a document, then choose whether you want a concise summary, flashcards, or a quick practice quiz.</p>
@@ -988,14 +1245,28 @@
       </div>
 
       <div class="workspace-footer">
-        <span class="footer-note">Previewing example study output below</span>
+        <span class="footer-note" id="footer-note">Powered by Gemini (raw text preview)</span>
         <button type="button" class="primary-btn" id="generate-btn">
-          <span>Build study set</span>
+          <span id="generate-btn-label">Build study set</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
         </button>
+      </div>
+      <div class="inline-alert hidden" id="workspace-alert" role="alert"></div>
+    </section>
+
+    <section class="ai-output-section hidden" id="ai-output-section" aria-label="Gemini raw output">
+      <div class="preview-header">
+        <div>
+          <div class="preview-eyebrow" id="ai-output-eyebrow">Gemini response</div>
+          <h2 class="preview-title">Raw AI Output</h2>
+          <p class="preview-subtitle">Unformatted response from gemini-3.5-flash-lite.</p>
+        </div>
+      </div>
+      <div class="raw-response-card">
+        <pre class="raw-response-text" id="ai-raw-output"></pre>
       </div>
     </section>
 
@@ -1187,6 +1458,85 @@
         "- Hippocampus coordinates consolidation during sleep, stabilizing cortical memory traces.\n" +
         "- Testing effect: retrieving answers from memory improves long-term retention more than rereading.";
 
+      const STORAGE_KEY = "gemini_key";
+      const GEMINI_ENDPOINT =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+
+      let activeInputMode = "paste";
+      let selectedFormat = "flashcards";
+      let uploadedFileText = "";
+      let uploadedFileName = "";
+
+      const settingsToggleBtn = document.getElementById("settings-toggle-btn");
+      const settingsPanel = document.getElementById("settings-panel");
+      const settingsCloseBtn = document.getElementById("settings-close-btn");
+      const settingsDot = document.getElementById("settings-dot");
+      const apiKeyInput = document.getElementById("api-key-input");
+      const saveKeyBtn = document.getElementById("save-key-btn");
+      const clearKeyBtn = document.getElementById("clear-key-btn");
+      const settingsStatus = document.getElementById("settings-status");
+
+      const workspaceAlert = document.getElementById("workspace-alert");
+      const generateBtn = document.getElementById("generate-btn");
+      const generateBtnLabel = document.getElementById("generate-btn-label");
+      const aiOutputSection = document.getElementById("ai-output-section");
+      const aiOutputEyebrow = document.getElementById("ai-output-eyebrow");
+      const aiRawOutput = document.getElementById("ai-raw-output");
+
+      function updateKeyIndicator() {
+        const savedKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        settingsDot.classList.toggle("saved", Boolean(savedKey));
+        if (savedKey) {
+          apiKeyInput.value = savedKey;
+          settingsStatus.textContent = "Key saved in browser";
+        } else {
+          apiKeyInput.value = "";
+          settingsStatus.textContent = "No key saved";
+        }
+      }
+
+      function toggleSettings(forceOpen) {
+        const isCurrentlyHidden = settingsPanel.classList.contains("hidden");
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : isCurrentlyHidden;
+        settingsPanel.classList.toggle("hidden", !shouldOpen);
+        settingsToggleBtn.classList.toggle("active", shouldOpen);
+        settingsToggleBtn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+        if (shouldOpen) {
+          apiKeyInput.focus();
+        }
+      }
+
+      function showAlert(htmlMessage) {
+        workspaceAlert.innerHTML = htmlMessage;
+        workspaceAlert.classList.remove("hidden");
+      }
+
+      function clearAlert() {
+        workspaceAlert.innerHTML = "";
+        workspaceAlert.classList.add("hidden");
+      }
+
+      updateKeyIndicator();
+
+      settingsToggleBtn.addEventListener("click", () => toggleSettings());
+      settingsCloseBtn.addEventListener("click", () => toggleSettings(false));
+
+      saveKeyBtn.addEventListener("click", () => {
+        const key = apiKeyInput.value.trim();
+        if (!key) {
+          settingsStatus.textContent = "Please enter an API key";
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY, key);
+        updateKeyIndicator();
+        clearAlert();
+      });
+
+      clearKeyBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        updateKeyIndicator();
+      });
+
       // Input method tabs
       const tabButtons = document.querySelectorAll("[data-input-tab]");
       const pastePanel = document.getElementById("panel-paste");
@@ -1195,6 +1545,8 @@
       tabButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-input-tab");
+          activeInputMode = target;
+          clearAlert();
           tabButtons.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("active", active);
@@ -1209,6 +1561,7 @@
       const notesInput = document.getElementById("notes-input");
       document.getElementById("load-sample-btn").addEventListener("click", () => {
         notesInput.value = sampleNotes;
+        clearAlert();
         notesInput.focus();
       });
 
@@ -1220,10 +1573,19 @@
       const fileNameEl = document.getElementById("file-name");
       const fileRemoveBtn = document.getElementById("file-remove-btn");
 
-      function showFile(file) {
+      async function showFile(file) {
         if (!file) return;
+        clearAlert();
+        uploadedFileName = file.name;
         fileNameEl.textContent = file.name;
         filePreviewWrap.classList.remove("hidden");
+        const isTextLike =
+          file.type.startsWith("text/") || /\.(txt|md|csv|json)$/i.test(file.name);
+        if (isTextLike) {
+          uploadedFileText = await file.text();
+        } else {
+          uploadedFileText = "";
+        }
       }
 
       browseBtn.addEventListener("click", (e) => {
@@ -1259,6 +1621,8 @@
       fileRemoveBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         fileInput.value = "";
+        uploadedFileText = "";
+        uploadedFileName = "";
         filePreviewWrap.classList.add("hidden");
       });
 
@@ -1286,6 +1650,7 @@
       const subtitleEl = document.getElementById("preview-subtitle");
 
       function setFormat(selected) {
+        selectedFormat = selected;
         formatButtons.forEach((btn) => {
           const isMatch = btn.getAttribute("data-format") === selected;
           btn.classList.toggle("active", isMatch);
@@ -1306,8 +1671,94 @@
         });
       });
 
-      document.getElementById("generate-btn").addEventListener("click", () => {
-        document.getElementById("example-output").scrollIntoView({ behavior: "smooth", block: "start" });
+      function buildPrompt(format, notes) {
+        if (format === "summary") {
+          return "Turn my notes into a short summary:\n\n" + notes;
+        }
+        if (format === "quiz") {
+          return "Turn my notes into a quiz:\n\n" + notes;
+        }
+        return "Turn my notes into a set of flashcards:\n\n" + notes;
+      }
+
+      generateBtn.addEventListener("click", async () => {
+        clearAlert();
+
+        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        if (!apiKey) {
+          toggleSettings(true);
+          showAlert(
+            'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
+          );
+          return;
+        }
+
+        let notesText = "";
+        if (activeInputMode === "paste") {
+          notesText = notesInput.value.trim();
+        } else if (uploadedFileText.trim()) {
+          notesText = uploadedFileText.trim();
+        } else if (uploadedFileName) {
+          showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
+          return;
+        }
+
+        if (!notesText) {
+          showAlert("Please paste your notes or upload a text file first.");
+          return;
+        }
+
+        const prompt = buildPrompt(selectedFormat, notesText);
+
+        generateBtn.disabled = true;
+        generateBtnLabel.textContent = "Generating...";
+        aiOutputEyebrow.textContent = "Gemini response — " + selectedFormat;
+        aiRawOutput.textContent = "Waiting for Gemini...";
+        aiOutputSection.classList.remove("hidden");
+
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            const errMsg =
+              (data && data.error && data.error.message) ||
+              "Request failed with status " + response.status;
+            throw new Error(errMsg);
+          }
+
+          const rawText =
+            data &&
+            data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts[0] &&
+            data.candidates[0].content.parts[0].text;
+
+          if (!rawText) {
+            throw new Error("Gemini returned an empty response.");
+          }
+
+          aiRawOutput.textContent = rawText;
+          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (err) {
+          aiOutputSection.classList.add("hidden");
+          showAlert("Gemini request error: " + (err.message || "Unknown error"));
+        } finally {
+          generateBtn.disabled = false;
+          generateBtnLabel.textContent = "Build study set";
+        }
       });
 
       // Flashcard hide/show toggle
