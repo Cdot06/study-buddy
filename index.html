@@ -295,197 +295,188 @@
       margin-bottom: 52px;
     }
 
-    .raw-response-card {
+    .ai-loading-card,
+    .ai-error-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
 
-      .ai-loading-card,
-      .ai-error-card {
-        background-color: var(--surface);
-        border: 1px solid var(--accent-border);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 28px 24px;
-        box-shadow: var(--shadow-sm);
+    .ai-loading-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2.5px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
       }
+    }
 
-      .ai-loading-card {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        font-weight: 500;
-      }
+    .ai-error-card {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-      .spinner {
-        width: 20px;
-        height: 20px;
-        border-radius: 999px;
-        border: 2.5px solid var(--accent-soft);
-        border-top-color: var(--accent);
-        animation: spin 0.75s linear infinite;
-        flex-shrink: 0;
-      }
+    .ai-error-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--error-text);
+      margin-bottom: 4px;
+    }
 
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
+    .ai-error-desc {
+      font-size: 0.875rem;
+      color: var(--error-text);
+      line-height: 1.5;
+    }
 
-      .ai-error-card {
-        border-color: var(--error-border);
-        background-color: var(--error-bg);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--surface);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 40px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
 
-      .ai-error-title {
-        font-size: 0.9375rem;
-        font-weight: 600;
-        color: var(--error-text);
-        margin-bottom: 4px;
-      }
+    .retry-btn:hover {
+      background-color: #ffffff;
+      border-color: var(--error-text);
+    }
 
-      .ai-error-desc {
-        font-size: 0.875rem;
-        color: var(--error-text);
-        line-height: 1.5;
-      }
+    /* Interactive Flip Flashcards */
+    .flip-card {
+      perspective: 1000px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
 
-      .retry-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background-color: var(--surface);
-        border: 1px solid var(--error-border);
-        color: var(--error-text);
-        font-size: 0.875rem;
-        font-weight: 600;
-        padding: 10px 16px;
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        min-height: 40px;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
-      }
+    .flip-card:focus-visible {
+      outline: none;
+    }
 
-      .retry-btn:hover {
-        background-color: #ffffff;
-        border-color: var(--error-text);
-      }
+    .flip-card:focus-visible .flip-face {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
 
-      /* Interactive Flip Flashcards */
-      .flip-card {
-        perspective: 1000px;
-        background: transparent;
-        border: none;
-        padding: 0;
-        text-align: left;
-        width: 100%;
-        cursor: pointer;
-      }
+    .flip-inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 220px;
+    }
 
-      .flip-card:focus-visible {
-        outline: none;
-      }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
 
-      .flip-card:focus-visible .flip-face {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-      }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
 
-      .flip-inner {
-        display: grid;
-        transform-style: preserve-3d;
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        min-height: 220px;
-      }
+    .flip-card:hover .flip-face {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
 
-      .flip-card.is-flipped .flip-inner {
-        transform: rotateY(180deg);
-      }
+    .flip-face-back {
+      transform: rotateY(180deg);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
 
-      .flip-face {
-        grid-area: 1 / 1;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 18px;
-        box-shadow: var(--shadow-sm);
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      }
+    .flip-face-back:hover {
+      border-color: var(--accent);
+    }
 
-      .raw-response-text {
-        white-space: pre-wrap;
-        word-break: break-word;
-        font-family: inherit;
+    .card-counter {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
 
-        .flip-card:hover .flip-face {
-          border-color: var(--border-strong);
-          box-shadow: var(--shadow-md);
-        }
+    .flip-face-back .card-tag {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
 
-        .flip-face-back {
-          transform: rotateY(180deg);
-          background-color: var(--accent-soft);
-          border-color: var(--accent-border);
-        }
+    .flip-face-back .card-counter {
+      color: var(--accent);
+    }
 
-        .flip-face-back:hover {
-          border-color: var(--accent);
-        }
+    .flip-body-text {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+    }
 
-        .card-counter {
-          font-size: 0.8125rem;
-          font-weight: 600;
-          color: var(--text-muted);
-          font-variant-numeric: tabular-nums;
-        }
+    .flip-face-back .flip-body-text {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--text);
+    }
 
-        .flip-face-back .card-tag {
-          background-color: var(--accent);
-          color: #ffffff;
-        }
+    .flip-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
-        .flip-face-back .card-counter {
-          color: var(--accent);
-        }
-
-        .flip-body-text {
-          font-size: 1.0625rem;
-          font-weight: 600;
-          line-height: 1.5;
-          color: var(--text);
-        }
-
-        .flip-face-back .flip-body-text {
-          font-size: 0.9375rem;
-          line-height: 1.65;
-          font-weight: 500;
-          line-height: 1.6;
-          color: var(--text);
-        }
-
-        .flip-hint {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 0.8125rem;
-          font-weight: 500;
-          color: var(--text-muted);
-        }
-
-        .flip-face-back .flip-hint {
-          color: var(--accent);
-        }
+    .flip-face-back .flip-hint {
+      color: var(--accent);
+    }
 
         /* Main Layout */
         .container {
@@ -1211,27 +1202,25 @@
             width: 100%;
           }
 
-          .study-card,
-          .summary-card,
-          .quiz-card,
-          .settings-panel,
-          .raw-response-card {
+      .study-card,
+      .summary-card,
+      .quiz-card,
+      .settings-panel,
+      .flip-face,
+      .ai-loading-card,
+      .ai-error-card {
+        padding: 20px 18px;
+      }
 
-            .flip-face,
-            .ai-loading-card,
-            .ai-error-card {
-              padding: 20px 18px;
-            }
+      .settings-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
 
-            .settings-row {
-              flex-direction: column;
-              align-items: stretch;
-            }
-
-            .settings-input {
-              min-width: 0;
-            }
-          }
+      .settings-input {
+        min-width: 0;
+      }
+    }
   </style>
 </head>
 
@@ -1431,7 +1420,6 @@
       </div>
 
       <div class="workspace-footer">
-        <span class="footer-note" id="footer-note">Powered by Gemini (raw text preview)</span>
         <span class="footer-note" id="footer-note">Powered by Gemini</span>
         <button type="button" class="primary-btn" id="generate-btn">
           <span id="generate-btn-label">Build study set</span>
@@ -1445,26 +1433,19 @@
       <div class="inline-alert hidden" id="workspace-alert" role="alert"></div>
     </section>
 
-    <section class="ai-output-section hidden" id="ai-output-section" aria-label="Gemini raw output">
-      <section class="ai-output-section hidden" id="ai-output-section" aria-label="Generated study set">
-        <div class="preview-header">
-          <div>
-            <div class="preview-eyebrow" id="ai-output-eyebrow">Gemini response</div>
-            <h2 class="preview-title">Raw AI Output</h2>
-            <p class="preview-subtitle">Unformatted response from gemini-3.5-flash-lite.</p>
-            <div class="preview-eyebrow" id="ai-output-eyebrow">Generated flashcards</div>
-            <h2 class="preview-title" id="ai-output-title">Your Study Set</h2>
-            <p class="preview-subtitle" id="ai-output-subtitle">Click any card to flip between question and answer.</p>
-          </div>
-          <span class="topic-chip" id="ai-output-chip">Gemini 3.5 Flash Lite</span>
+    <section class="ai-output-section hidden" id="ai-output-section" aria-label="Generated study set">
+      <div class="preview-header">
+        <div>
+          <div class="preview-eyebrow" id="ai-output-eyebrow">Generated flashcards</div>
+          <h2 class="preview-title" id="ai-output-title">Your Study Set</h2>
+          <p class="preview-subtitle" id="ai-output-subtitle">Click any card to flip between question and answer.</p>
         </div>
-        <div class="raw-response-card">
-          <pre class="raw-response-text" id="ai-raw-output"></pre>
-        </div>
-        <div id="ai-output-body"></div>
-      </section>
+        <span class="topic-chip" id="ai-output-chip">Gemini 3.5 Flash Lite</span>
+      </div>
+      <div id="ai-output-body"></div>
+    </section>
 
-      <section id="example-output" aria-label="Example study output">
+    <section id="example-output" aria-label="Example study output">
         <div class="preview-header">
           <div>
             <div class="preview-eyebrow" id="preview-eyebrow">Example flashcards</div>
@@ -1696,7 +1677,6 @@
       const generateBtnLabel = document.getElementById("generate-btn-label");
       const aiOutputSection = document.getElementById("ai-output-section");
       const aiOutputEyebrow = document.getElementById("ai-output-eyebrow");
-      const aiRawOutput = document.getElementById("ai-raw-output");
       const aiOutputTitle = document.getElementById("ai-output-title");
       const aiOutputSubtitle = document.getElementById("ai-output-subtitle");
       const aiOutputBody = document.getElementById("ai-output-body");
@@ -1892,7 +1872,6 @@
 
       function buildPrompt(format, notes) {
         if (format === "summary") {
-          return "Turn my notes into a short summary:\n\n" + notes;
           return (
             "Turn my notes into a short, clear study summary. " +
             "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
@@ -1902,7 +1881,6 @@
           );
         }
         if (format === "quiz") {
-          return "Turn my notes into a quiz:\n\n" + notes;
           return (
             "Turn my notes into a multiple-choice quiz. " +
             "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
@@ -1911,7 +1889,6 @@
             notes
           );
         }
-        return "Turn my notes into a set of flashcards:\n\n" + notes;
         return (
           "Turn my notes into a set of study flashcards. " +
           "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
@@ -1921,46 +1898,45 @@
         );
       }
 
-      generateBtn.addEventListener("click", async () => {
-        function stripCodeFences(text) {
-          let cleaned = String(text || "").trim();
-          cleaned = cleaned.replace(/^```(?:json)?\s*/i, "");
-          cleaned = cleaned.replace(/\s*```$/i, "");
-          return cleaned.trim();
+      function stripCodeFences(text) {
+        let cleaned = String(text || "").trim();
+        cleaned = cleaned.replace(/^```(?:json)?\s*/i, "");
+        cleaned = cleaned.replace(/\s*```$/i, "");
+        return cleaned.trim();
+      }
+
+      function parseStructuredResponse(format, rawText) {
+        const cleaned = stripCodeFences(rawText);
+        const parsed = JSON.parse(cleaned);
+
+        if (format === "flashcards") {
+          if (!Array.isArray(parsed)) {
+            throw new Error("Expected an array of flashcards.");
+          }
+          const cards = parsed.filter(
+            (item) =>
+              item &&
+              typeof item.q === "string" &&
+              item.q.trim() &&
+              typeof item.a === "string" &&
+              item.a.trim()
+          );
+          if (cards.length === 0) {
+            throw new Error("No valid flashcards found.");
+          }
+          return cards;
         }
 
-        function parseStructuredResponse(format, rawText) {
-          const cleaned = stripCodeFences(rawText);
-          const parsed = JSON.parse(cleaned);
-
-          if (format === "flashcards") {
-            if (!Array.isArray(parsed)) {
-              throw new Error("Expected an array of flashcards.");
-            }
-            const cards = parsed.filter(
-              (item) =>
-                item &&
-                typeof item.q === "string" &&
-                item.q.trim() &&
-                typeof item.a === "string" &&
-                item.a.trim()
-            );
-            if (cards.length === 0) {
-              throw new Error("No valid flashcards found.");
-            }
-            return cards;
+        if (format === "summary") {
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Expected a summary object.");
           }
-
-          if (format === "summary") {
-            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-              throw new Error("Expected a summary object.");
-            }
-            const overview = typeof parsed.overview === "string" ? parsed.overview.trim() : "";
-            const takeaways = Array.isArray(parsed.takeaways)
-              ? parsed.takeaways.filter((t) => typeof t === "string" && t.trim())
-              : [];
-            const terms = Array.isArray(parsed.terms)
-              ? parsed.terms.filter(
+          const overview = typeof parsed.overview === "string" ? parsed.overview.trim() : "";
+          const takeaways = Array.isArray(parsed.takeaways)
+            ? parsed.takeaways.filter((t) => typeof t === "string" && t.trim())
+            : [];
+          const terms = Array.isArray(parsed.terms)
+            ? parsed.terms.filter(
                 (t) =>
                   t &&
                   typeof t.term === "string" &&
@@ -1968,446 +1944,439 @@
                   typeof t.definition === "string" &&
                   t.definition.trim()
               )
-              : [];
-            if (!overview && takeaways.length === 0 && terms.length === 0) {
-              throw new Error("Summary contained no usable sections.");
-            }
-            return { overview, takeaways, terms };
+            : [];
+          if (!overview && takeaways.length === 0 && terms.length === 0) {
+            throw new Error("Summary contained no usable sections.");
           }
-
-          if (format === "quiz") {
-            if (!Array.isArray(parsed)) {
-              throw new Error("Expected an array of quiz questions.");
-            }
-            const questions = parsed.filter(
-              (item) =>
-                item &&
-                typeof item.question === "string" &&
-                item.question.trim() &&
-                Array.isArray(item.options) &&
-                item.options.length >= 2 &&
-                typeof item.answerIndex === "number" &&
-                item.answerIndex >= 0 &&
-                item.answerIndex < item.options.length
-            );
-            if (questions.length === 0) {
-              throw new Error("No valid quiz questions found.");
-            }
-            return questions;
-          }
-
-          throw new Error("Unknown format.");
+          return { overview, takeaways, terms };
         }
 
-        function createFlipIcon() {
-          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("width", "14");
-          svg.setAttribute("height", "14");
-          svg.setAttribute("viewBox", "0 0 24 24");
-          svg.setAttribute("fill", "none");
-          svg.setAttribute("stroke", "currentColor");
-          svg.setAttribute("stroke-width", "2");
-          svg.setAttribute("stroke-linecap", "round");
-          svg.setAttribute("stroke-linejoin", "round");
-          svg.setAttribute("aria-hidden", "true");
-
-          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-          p1.setAttribute("points", "17 1 21 5 17 9");
-          const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          p2.setAttribute("d", "M3 11V9a4 4 0 0 1 4-4h14");
-          const p3 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-          p3.setAttribute("points", "7 23 3 19 7 15");
-          const p4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          p4.setAttribute("d", "M21 13v2a4 4 0 0 1-4 4H3");
-
-          svg.append(p1, p2, p3, p4);
-          return svg;
+        if (format === "quiz") {
+          if (!Array.isArray(parsed)) {
+            throw new Error("Expected an array of quiz questions.");
+          }
+          const questions = parsed.filter(
+            (item) =>
+              item &&
+              typeof item.question === "string" &&
+              item.question.trim() &&
+              Array.isArray(item.options) &&
+              item.options.length >= 2 &&
+              typeof item.answerIndex === "number" &&
+              item.answerIndex >= 0 &&
+              item.answerIndex < item.options.length
+          );
+          if (questions.length === 0) {
+            throw new Error("No valid quiz questions found.");
+          }
+          return questions;
         }
 
-        function renderFlashcards(cards) {
-          aiOutputEyebrow.textContent = "Generated flashcards";
-          aiOutputTitle.textContent = "Your Flashcards";
-          aiOutputSubtitle.textContent = "Click any card to flip between question and answer.";
+        throw new Error("Unknown format.");
+      }
 
-          const grid = document.createElement("div");
-          grid.className = "cards-grid";
-          const total = cards.length;
+      function createFlipIcon() {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("width", "14");
+        svg.setAttribute("height", "14");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
 
-          cards.forEach((item, index) => {
-            const counterText = index + 1 + " / " + total;
+        const p1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        p1.setAttribute("points", "17 1 21 5 17 9");
+        const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p2.setAttribute("d", "M3 11V9a4 4 0 0 1 4-4h14");
+        const p3 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        p3.setAttribute("points", "7 23 3 19 7 15");
+        const p4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p4.setAttribute("d", "M21 13v2a4 4 0 0 1-4 4H3");
 
-            const cardBtn = document.createElement("button");
-            cardBtn.type = "button";
-            cardBtn.className = "flip-card";
-            cardBtn.setAttribute("aria-pressed", "false");
-            cardBtn.setAttribute(
-              "aria-label",
-              "Flashcard " + counterText + ": " + item.q + ". Click to flip."
-            );
+        svg.append(p1, p2, p3, p4);
+        return svg;
+      }
 
-            const inner = document.createElement("div");
-            inner.className = "flip-inner";
+      function renderFlashcards(cards) {
+        aiOutputEyebrow.textContent = "Generated flashcards";
+        aiOutputTitle.textContent = "Your Flashcards";
+        aiOutputSubtitle.textContent = "Click any card to flip between question and answer.";
 
-            // Front face (Question)
-            const front = document.createElement("div");
-            front.className = "flip-face flip-face-front";
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+        const total = cards.length;
 
-            const frontTop = document.createElement("div");
-            frontTop.className = "card-top";
-            const frontTag = document.createElement("span");
-            frontTag.className = "card-tag";
-            frontTag.textContent = "Question";
-            const frontCounter = document.createElement("span");
-            frontCounter.className = "card-counter";
-            frontCounter.textContent = counterText;
-            frontTop.append(frontTag, frontCounter);
+        cards.forEach((item, index) => {
+          const counterText = index + 1 + " / " + total;
 
-            const frontBody = document.createElement("div");
-            frontBody.className = "flip-body-text";
-            frontBody.textContent = item.q.trim();
+          const cardBtn = document.createElement("button");
+          cardBtn.type = "button";
+          cardBtn.className = "flip-card";
+          cardBtn.setAttribute("aria-pressed", "false");
+          cardBtn.setAttribute(
+            "aria-label",
+            "Flashcard " + counterText + ": " + item.q + ". Click to flip."
+          );
 
-            const frontHint = document.createElement("span");
-            frontHint.className = "flip-hint";
-            frontHint.appendChild(createFlipIcon());
-            const frontHintText = document.createElement("span");
-            frontHintText.textContent = "Click to flip";
-            frontHint.appendChild(frontHintText);
+          const inner = document.createElement("div");
+          inner.className = "flip-inner";
 
-            front.append(frontTop, frontBody, frontHint);
+          // Front face (Question)
+          const front = document.createElement("div");
+          front.className = "flip-face flip-face-front";
 
-            // Back face (Answer)
-            const back = document.createElement("div");
-            back.className = "flip-face flip-face-back";
+          const frontTop = document.createElement("div");
+          frontTop.className = "card-top";
+          const frontTag = document.createElement("span");
+          frontTag.className = "card-tag";
+          frontTag.textContent = "Question";
+          const frontCounter = document.createElement("span");
+          frontCounter.className = "card-counter";
+          frontCounter.textContent = counterText;
+          frontTop.append(frontTag, frontCounter);
 
-            const backTop = document.createElement("div");
-            backTop.className = "card-top";
-            const backTag = document.createElement("span");
-            backTag.className = "card-tag";
-            backTag.textContent = "Answer";
-            const backCounter = document.createElement("span");
-            backCounter.className = "card-counter";
-            backCounter.textContent = counterText;
-            backTop.append(backTag, backCounter);
+          const frontBody = document.createElement("div");
+          frontBody.className = "flip-body-text";
+          frontBody.textContent = item.q.trim();
 
-            const backBody = document.createElement("div");
-            backBody.className = "flip-body-text";
-            backBody.textContent = item.a.trim();
+          const frontHint = document.createElement("span");
+          frontHint.className = "flip-hint";
+          frontHint.appendChild(createFlipIcon());
+          const frontHintText = document.createElement("span");
+          frontHintText.textContent = "Click to flip";
+          frontHint.appendChild(frontHintText);
 
-            const backHint = document.createElement("span");
-            backHint.className = "flip-hint";
-            backHint.appendChild(createFlipIcon());
-            const backHintText = document.createElement("span");
-            backHintText.textContent = "Click to show question";
-            backHint.appendChild(backHintText);
+          front.append(frontTop, frontBody, frontHint);
 
-            back.append(backTop, backBody, backHint);
+          // Back face (Answer)
+          const back = document.createElement("div");
+          back.className = "flip-face flip-face-back";
 
-            inner.append(front, back);
-            cardBtn.appendChild(inner);
+          const backTop = document.createElement("div");
+          backTop.className = "card-top";
+          const backTag = document.createElement("span");
+          backTag.className = "card-tag";
+          backTag.textContent = "Answer";
+          const backCounter = document.createElement("span");
+          backCounter.className = "card-counter";
+          backCounter.textContent = counterText;
+          backTop.append(backTag, backCounter);
 
-            cardBtn.addEventListener("click", () => {
-              const flipped = cardBtn.classList.toggle("is-flipped");
-              cardBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
-            });
+          const backBody = document.createElement("div");
+          backBody.className = "flip-body-text";
+          backBody.textContent = item.a.trim();
 
-            grid.appendChild(cardBtn);
+          const backHint = document.createElement("span");
+          backHint.className = "flip-hint";
+          backHint.appendChild(createFlipIcon());
+          const backHintText = document.createElement("span");
+          backHintText.textContent = "Click to show question";
+          backHint.appendChild(backHintText);
+
+          back.append(backTop, backBody, backHint);
+
+          inner.append(front, back);
+          cardBtn.appendChild(inner);
+
+          cardBtn.addEventListener("click", () => {
+            const flipped = cardBtn.classList.toggle("is-flipped");
+            cardBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
           });
 
-          aiOutputBody.replaceChildren(grid);
+          grid.appendChild(cardBtn);
+        });
+
+        aiOutputBody.replaceChildren(grid);
+      }
+
+      function renderSummary(summary) {
+        aiOutputEyebrow.textContent = "Generated summary";
+        aiOutputTitle.textContent = "Your Summary";
+        aiOutputSubtitle.textContent = "Key points and definitions pulled from your notes.";
+
+        const stack = document.createElement("div");
+        stack.className = "summary-stack";
+
+        if (summary.overview) {
+          const overviewCard = document.createElement("article");
+          overviewCard.className = "summary-card";
+          const h3 = document.createElement("h3");
+          h3.textContent = "Overview";
+          const p = document.createElement("p");
+          p.textContent = summary.overview;
+          overviewCard.append(h3, p);
+          stack.appendChild(overviewCard);
         }
 
-        function renderSummary(summary) {
-          aiOutputEyebrow.textContent = "Generated summary";
-          aiOutputTitle.textContent = "Your Summary";
-          aiOutputSubtitle.textContent = "Key points and definitions pulled from your notes.";
-
-          const stack = document.createElement("div");
-          stack.className = "summary-stack";
-
-          if (summary.overview) {
-            const overviewCard = document.createElement("article");
-            overviewCard.className = "summary-card";
-            const h3 = document.createElement("h3");
-            h3.textContent = "Overview";
-            const p = document.createElement("p");
-            p.textContent = summary.overview;
-            overviewCard.append(h3, p);
-            stack.appendChild(overviewCard);
-          }
-
-          if (summary.takeaways.length > 0) {
-            const listCard = document.createElement("article");
-            listCard.className = "summary-card";
-            const h3 = document.createElement("h3");
-            h3.textContent = "Key Takeaways";
-            const ul = document.createElement("ul");
-            ul.className = "summary-list";
-            summary.takeaways.forEach((point) => {
-              const li = document.createElement("li");
-              const dot = document.createElement("span");
-              dot.className = "summary-dot";
-              dot.setAttribute("aria-hidden", "true");
-              const span = document.createElement("span");
-              span.textContent = point;
-              li.append(dot, span);
-              ul.appendChild(li);
-            });
-            listCard.append(h3, ul);
-            stack.appendChild(listCard);
-          }
-
-          if (summary.terms.length > 0) {
-            const termsCard = document.createElement("article");
-            termsCard.className = "summary-card";
-            const h3 = document.createElement("h3");
-            h3.textContent = "Essential Terms";
-            const dl = document.createElement("dl");
-            dl.className = "terms-grid";
-            summary.terms.forEach((item) => {
-              const box = document.createElement("div");
-              box.className = "term-box";
-              const dt = document.createElement("dt");
-              dt.textContent = item.term;
-              const dd = document.createElement("dd");
-              dd.textContent = item.definition;
-              box.append(dt, dd);
-              dl.appendChild(box);
-            });
-            termsCard.append(h3, dl);
-            stack.appendChild(termsCard);
-          }
-
-          aiOutputBody.replaceChildren(stack);
+        if (summary.takeaways.length > 0) {
+          const listCard = document.createElement("article");
+          listCard.className = "summary-card";
+          const h3 = document.createElement("h3");
+          h3.textContent = "Key Takeaways";
+          const ul = document.createElement("ul");
+          ul.className = "summary-list";
+          summary.takeaways.forEach((point) => {
+            const li = document.createElement("li");
+            const dot = document.createElement("span");
+            dot.className = "summary-dot";
+            dot.setAttribute("aria-hidden", "true");
+            const span = document.createElement("span");
+            span.textContent = point;
+            li.append(dot, span);
+            ul.appendChild(li);
+          });
+          listCard.append(h3, ul);
+          stack.appendChild(listCard);
         }
 
-        function renderQuiz(questions) {
-          aiOutputEyebrow.textContent = "Generated quiz";
-          aiOutputTitle.textContent = "Your Practice Quiz";
-          aiOutputSubtitle.textContent = "Select an option on each card to check your understanding.";
+        if (summary.terms.length > 0) {
+          const termsCard = document.createElement("article");
+          termsCard.className = "summary-card";
+          const h3 = document.createElement("h3");
+          h3.textContent = "Essential Terms";
+          const dl = document.createElement("dl");
+          dl.className = "terms-grid";
+          summary.terms.forEach((item) => {
+            const box = document.createElement("div");
+            box.className = "term-box";
+            const dt = document.createElement("dt");
+            dt.textContent = item.term;
+            const dd = document.createElement("dd");
+            dd.textContent = item.definition;
+            box.append(dt, dd);
+            dl.appendChild(box);
+          });
+          termsCard.append(h3, dl);
+          stack.appendChild(termsCard);
+        }
 
-          const stack = document.createElement("div");
-          stack.className = "quiz-stack";
-          const total = questions.length;
-          const letters = ["A", "B", "C", "D", "E"];
+        aiOutputBody.replaceChildren(stack);
+      }
 
-          questions.forEach((item, qIndex) => {
-            const card = document.createElement("article");
-            card.className = "quiz-card";
+      function renderQuiz(questions) {
+        aiOutputEyebrow.textContent = "Generated quiz";
+        aiOutputTitle.textContent = "Your Practice Quiz";
+        aiOutputSubtitle.textContent = "Select an option on each card to check your understanding.";
 
-            const top = document.createElement("div");
-            top.className = "card-top";
-            const tag = document.createElement("span");
-            tag.className = "card-tag";
-            tag.textContent = "Question";
-            const counter = document.createElement("span");
-            counter.className = "card-counter";
-            counter.textContent = qIndex + 1 + " / " + total;
-            top.append(tag, counter);
+        const stack = document.createElement("div");
+        stack.className = "quiz-stack";
+        const total = questions.length;
+        const letters = ["A", "B", "C", "D", "E"];
 
-            const h3 = document.createElement("h3");
-            h3.className = "quiz-question";
-            h3.textContent = item.question;
+        questions.forEach((item, qIndex) => {
+          const card = document.createElement("article");
+          card.className = "quiz-card";
 
-            const optionsWrap = document.createElement("div");
-            optionsWrap.className = "quiz-options";
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const tag = document.createElement("span");
+          tag.className = "card-tag";
+          tag.textContent = "Question";
+          const counter = document.createElement("span");
+          counter.className = "card-counter";
+          counter.textContent = qIndex + 1 + " / " + total;
+          top.append(tag, counter);
 
-            const feedback = document.createElement("p");
-            feedback.className = "quiz-feedback hidden";
+          const h3 = document.createElement("h3");
+          h3.className = "quiz-question";
+          h3.textContent = item.question;
 
-            item.options.forEach((optText, optIndex) => {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "quiz-option";
+          const optionsWrap = document.createElement("div");
+          optionsWrap.className = "quiz-options";
 
-              const letter = document.createElement("span");
-              letter.className = "option-letter";
-              letter.textContent = letters[optIndex] || String(optIndex + 1);
+          const feedback = document.createElement("p");
+          feedback.className = "quiz-feedback hidden";
 
-              const label = document.createElement("span");
-              label.textContent = String(optText);
+          item.options.forEach((optText, optIndex) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-option";
 
-              btn.append(letter, label);
+            const letter = document.createElement("span");
+            letter.className = "option-letter";
+            letter.textContent = letters[optIndex] || String(optIndex + 1);
 
-              btn.addEventListener("click", () => {
-                optionsWrap.querySelectorAll(".quiz-option").forEach((o) => {
-                  o.classList.remove("correct", "incorrect");
-                });
-                const isCorrect = optIndex === item.answerIndex;
-                btn.classList.add(isCorrect ? "correct" : "incorrect");
-                feedback.classList.remove("hidden");
-                if (item.explanation && typeof item.explanation === "string") {
-                  feedback.textContent = (isCorrect ? "Correct — " : "Not quite — ") + item.explanation;
-                } else {
-                  feedback.textContent = isCorrect
-                    ? "Correct!"
-                    : "Not quite — try another answer.";
-                }
+            const label = document.createElement("span");
+            label.textContent = String(optText);
+
+            btn.append(letter, label);
+
+            btn.addEventListener("click", () => {
+              optionsWrap.querySelectorAll(".quiz-option").forEach((o) => {
+                o.classList.remove("correct", "incorrect");
               });
-
-              optionsWrap.appendChild(btn);
+              const isCorrect = optIndex === item.answerIndex;
+              btn.classList.add(isCorrect ? "correct" : "incorrect");
+              feedback.classList.remove("hidden");
+              if (item.explanation && typeof item.explanation === "string") {
+                feedback.textContent = (isCorrect ? "Correct — " : "Not quite — ") + item.explanation;
+              } else {
+                feedback.textContent = isCorrect
+                  ? "Correct!"
+                  : "Not quite — try another answer.";
+              }
             });
 
-            card.append(top, h3, optionsWrap, feedback);
-            stack.appendChild(card);
+            optionsWrap.appendChild(btn);
           });
 
-          aiOutputBody.replaceChildren(stack);
+          card.append(top, h3, optionsWrap, feedback);
+          stack.appendChild(card);
+        });
+
+        aiOutputBody.replaceChildren(stack);
+      }
+
+      function renderFriendlyError(message) {
+        aiOutputEyebrow.textContent = "Could not build study set";
+        aiOutputTitle.textContent = "Something went wrong";
+        aiOutputSubtitle.textContent = "Please try generating again.";
+
+        const errorCard = document.createElement("div");
+        errorCard.className = "ai-error-card";
+
+        const textWrap = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "ai-error-title";
+        title.textContent = "Unable to display study cards";
+        const desc = document.createElement("p");
+        desc.className = "ai-error-desc";
+        desc.textContent = message;
+        textWrap.append(title, desc);
+
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "retry-btn";
+        retryBtn.textContent = "Retry";
+        retryBtn.addEventListener("click", () => {
+          runStudyGeneration();
+        });
+
+        errorCard.append(textWrap, retryBtn);
+        aiOutputBody.replaceChildren(errorCard);
+      }
+
+      function renderLoadingState() {
+        aiOutputEyebrow.textContent = "Working on it";
+        aiOutputTitle.textContent = "Building your " + selectedFormat;
+        aiOutputSubtitle.textContent = "Turning your notes into structured study material...";
+
+        const loadingCard = document.createElement("div");
+        loadingCard.className = "ai-loading-card";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.textContent = "Generating with Gemini...";
+        loadingCard.append(spinner, label);
+
+        aiOutputBody.replaceChildren(loadingCard);
+      }
+
+      async function runStudyGeneration() {
+        clearAlert();
+
+        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        if (!apiKey) {
+          toggleSettings(true);
+          showAlert(
+            'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
+          );
+          return;
         }
 
-        function renderFriendlyError(message) {
-          aiOutputEyebrow.textContent = "Could not build study set";
-          aiOutputTitle.textContent = "Something went wrong";
-          aiOutputSubtitle.textContent = "Please try generating again.";
+        let notesText = "";
+        if (activeInputMode === "paste") {
+          notesText = notesInput.value.trim();
+        } else if (uploadedFileText.trim()) {
+          notesText = uploadedFileText.trim();
+        } else if (uploadedFileName) {
+          showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
+          return;
+        }
 
-          const errorCard = document.createElement("div");
-          errorCard.className = "ai-error-card";
+        if (!notesText) {
+          showAlert("Please paste your notes or upload a text file first.");
+          return;
+        }
 
-          const textWrap = document.createElement("div");
-          const title = document.createElement("div");
-          title.className = "ai-error-title";
-          title.textContent = "Unable to display study cards";
-          const desc = document.createElement("p");
-          desc.className = "ai-error-desc";
-          desc.textContent = message;
-          textWrap.append(title, desc);
+        const prompt = buildPrompt(selectedFormat, notesText);
 
-          const retryBtn = document.createElement("button");
-          retryBtn.type = "button";
-          retryBtn.className = "retry-btn";
-          retryBtn.textContent = "Retry";
-          retryBtn.addEventListener("click", () => {
-            runStudyGeneration();
+        generateBtn.disabled = true;
+        generateBtnLabel.textContent = "Generating...";
+        renderLoadingState();
+        aiOutputSection.classList.remove("hidden");
+
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
           });
 
-          errorCard.append(textWrap, retryBtn);
-          aiOutputBody.replaceChildren(errorCard);
-        }
+          const data = await response.json();
 
-        function renderLoadingState() {
-          aiOutputEyebrow.textContent = "Working on it";
-          aiOutputTitle.textContent = "Building your " + selectedFormat;
-          aiOutputSubtitle.textContent = "Turning your notes into structured study material...";
-
-          const loadingCard = document.createElement("div");
-          loadingCard.className = "ai-loading-card";
-          const spinner = document.createElement("span");
-          spinner.className = "spinner";
-          spinner.setAttribute("aria-hidden", "true");
-          const label = document.createElement("span");
-          label.textContent = "Generating with Gemini...";
-          loadingCard.append(spinner, label);
-
-          aiOutputBody.replaceChildren(loadingCard);
-        }
-
-        async function runStudyGeneration() {
-          clearAlert();
-
-          const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-          if (!apiKey) {
-            toggleSettings(true);
-            showAlert(
-              'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
-            );
-            return;
-          }
-
-          let notesText = "";
-          if (activeInputMode === "paste") {
-            notesText = notesInput.value.trim();
-          } else if (uploadedFileText.trim()) {
-            notesText = uploadedFileText.trim();
-          } else if (uploadedFileName) {
-            showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
-            return;
-          }
-
-          if (!notesText) {
-            showAlert("Please paste your notes or upload a text file first.");
-            return;
-          }
-
-          const prompt = buildPrompt(selectedFormat, notesText);
-
-          generateBtn.disabled = true;
-          generateBtnLabel.textContent = "Generating...";
-          aiOutputEyebrow.textContent = "Gemini response — " + selectedFormat;
-          aiRawOutput.textContent = "Waiting for Gemini...";
-          renderLoadingState();
-          aiOutputSection.classList.remove("hidden");
-
-          try {
-            const response = await fetch(GEMINI_ENDPOINT, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-goog-api-key": apiKey
-              },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }]
-              })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-              const errMsg =
-                (data && data.error && data.error.message) ||
-                "Request failed with status " + response.status;
+          if (!response.ok) {
+            const errMsg =
+              (data && data.error && data.error.message) ||
               "Gemini returned status " + response.status + ".";
-              throw new Error(errMsg);
-            }
+            throw new Error(errMsg);
+          }
 
-            const rawText =
-              data &&
-              data.candidates &&
-              data.candidates[0] &&
-              data.candidates[0].content &&
-              data.candidates[0].content.parts &&
-              data.candidates[0].content.parts[0] &&
-              data.candidates[0].content.parts[0].text;
+          const rawText =
+            data &&
+            data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts[0] &&
+            data.candidates[0].content.parts[0].text;
 
-            if (!rawText) {
-              throw new Error("Gemini returned an empty response.");
-            }
+          if (!rawText) {
+            throw new Error("Gemini returned an empty response.");
+          }
 
-            aiRawOutput.textContent = rawText;
-            let structured;
-            try {
-              structured = parseStructuredResponse(selectedFormat, rawText);
-            } catch (_parseErr) {
-              renderFriendlyError(
-                "Gemini's reply wasn't formatted cleanly enough to turn into study items. Click Retry to ask again."
-              );
-              aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
-              return;
-            }
-
-            if (selectedFormat === "flashcards") {
-              renderFlashcards(structured);
-            } else if (selectedFormat === "summary") {
-              renderSummary(structured);
-            } else {
-              renderQuiz(structured);
-            }
-
-            exampleOutputSection.classList.add("hidden");
-            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
-          } catch (err) {
-            aiOutputSection.classList.add("hidden");
-            showAlert("Gemini request error: " + (err.message || "Unknown error"));
+          let structured;
+          try {
+            structured = parseStructuredResponse(selectedFormat, rawText);
+          } catch (_parseErr) {
             renderFriendlyError(
-              "We couldn't reach Gemini right now (" +
+              "Gemini's reply wasn't formatted cleanly enough to turn into study items. Click Retry to ask again."
+            );
+            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+
+          if (selectedFormat === "flashcards") {
+            renderFlashcards(structured);
+          } else if (selectedFormat === "summary") {
+            renderSummary(structured);
+          } else {
+            renderQuiz(structured);
+          }
+
+          exampleOutputSection.classList.add("hidden");
+          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (err) {
+          renderFriendlyError(
+            "We couldn't reach Gemini right now (" +
               (err.message || "network error") +
               "). Check your API key or connection and try again."
-            );
-            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
-          } finally {
-            generateBtn.disabled = false;
-            generateBtnLabel.textContent = "Build study set";
-          }
-        });
-    }
+          );
+          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } finally {
+          generateBtn.disabled = false;
+          generateBtnLabel.textContent = "Build study set";
+        }
+      }
 
       generateBtn.addEventListener("click", runStudyGeneration);
 
