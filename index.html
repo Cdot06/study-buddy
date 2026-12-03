@@ -123,10 +123,10 @@
       color: var(--text-secondary);
       font-size: 0.875rem;
       font-weight: 500;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      min-height: 38px;
+      min-height: 44px;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -193,8 +193,9 @@
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -238,12 +239,12 @@
       background-color: var(--surface);
       color: var(--text);
       border-radius: var(--radius-sm);
-      padding: 0 16px;
-      height: 42px;
+      padding: 0 18px;
+      min-height: 44px;
       font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
     .secondary-btn:hover {
@@ -295,6 +296,7 @@
       margin-bottom: 52px;
     }
 
+    .ai-empty-card,
     .ai-loading-card,
     .ai-error-card {
       background-color: var(--surface);
@@ -304,21 +306,77 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .ai-empty-card {
+      background-color: var(--surface-subtle);
+      border-style: dashed;
+      border-color: var(--border-strong);
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      max-width: 480px;
+      margin: 0 auto 18px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
     .ai-loading-card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      color: var(--text-secondary);
+      gap: 16px;
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+
+    .loading-title {
       font-size: 0.9375rem;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .loading-sub {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
     }
 
     .spinner {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
-      border: 2.5px solid var(--accent-soft);
+      border: 2.5px solid #bfdbfe;
       border-top-color: var(--accent);
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
       animation: spin 0.75s linear infinite;
       flex-shrink: 0;
     }
@@ -339,6 +397,13 @@
       flex-wrap: wrap;
     }
 
+    .error-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .ai-error-title {
       font-size: 0.9375rem;
       font-weight: 600;
@@ -355,16 +420,17 @@
     .retry-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       background-color: var(--surface);
       border: 1px solid var(--error-border);
       color: var(--error-text);
       font-size: 0.875rem;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      min-height: 40px;
+      min-height: 44px;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -565,7 +631,8 @@
           color: var(--text-secondary);
           font-size: 0.875rem;
           font-weight: 500;
-          padding: 8px 14px;
+          padding: 9px 14px;
+          min-height: 40px;
           border-radius: 7px;
           cursor: pointer;
           transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -633,10 +700,11 @@
           border: none;
           background: transparent;
           color: var(--accent);
-          font-size: 0.8125rem;
+          font-size: 0.875rem;
           font-weight: 600;
           cursor: pointer;
-          padding: 4px 2px;
+          padding: 8px 4px;
+          min-height: 40px;
         }
 
         .text-action-btn:hover {
@@ -691,13 +759,15 @@
         .browse-btn {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 6px;
           background-color: var(--surface);
           border: 1px solid var(--border-strong);
           color: var(--text);
           font-size: 0.875rem;
           font-weight: 500;
-          padding: 8px 16px;
+          padding: 10px 18px;
+          min-height: 44px;
           border-radius: var(--radius-sm);
           cursor: pointer;
           transition: border-color 0.15s ease, color 0.15s ease;
@@ -1195,11 +1265,31 @@
           .tab-btn {
             flex: 1;
             justify-content: center;
-            padding: 9px 10px;
+            padding: 10px 12px;
+            min-height: 44px;
           }
 
-          .primary-btn {
+          .primary-btn,
+          .secondary-btn,
+          .retry-btn,
+          .browse-btn {
             width: 100%;
+          }
+
+          .error-actions {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .card-toggle {
+            min-height: 40px;
+            padding: 8px 10px;
+          }
+
+          .quiz-option {
+            min-height: 48px;
+            padding: 14px;
           }
 
       .study-card,
@@ -1207,6 +1297,7 @@
       .quiz-card,
       .settings-panel,
       .flip-face,
+      .ai-empty-card,
       .ai-loading-card,
       .ai-error-card {
         padding: 20px 18px;
@@ -1422,8 +1513,9 @@
       <div class="workspace-footer">
         <span class="footer-note" id="footer-note">Powered by Gemini</span>
         <button type="button" class="primary-btn" id="generate-btn">
+          <span class="btn-spinner hidden" id="generate-btn-spinner" aria-hidden="true"></span>
           <span id="generate-btn-label">Build study set</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          <svg id="generate-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
@@ -1433,16 +1525,30 @@
       <div class="inline-alert hidden" id="workspace-alert" role="alert"></div>
     </section>
 
-    <section class="ai-output-section hidden" id="ai-output-section" aria-label="Generated study set">
+    <section class="ai-output-section" id="ai-output-section" aria-label="Study set output">
       <div class="preview-header">
         <div>
-          <div class="preview-eyebrow" id="ai-output-eyebrow">Generated flashcards</div>
-          <h2 class="preview-title" id="ai-output-title">Your Study Set</h2>
-          <p class="preview-subtitle" id="ai-output-subtitle">Click any card to flip between question and answer.</p>
+          <div class="preview-eyebrow" id="ai-output-eyebrow">Your workspace</div>
+          <h2 class="preview-title" id="ai-output-title">Ready to study</h2>
+          <p class="preview-subtitle" id="ai-output-subtitle">Your generated summary, flashcards, or quiz will show up right here.</p>
         </div>
         <span class="topic-chip" id="ai-output-chip">Gemini 3.5 Flash Lite</span>
       </div>
-      <div id="ai-output-body"></div>
+      <div id="ai-output-body">
+        <div class="ai-empty-card">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="16" height="14" rx="2" />
+              <path d="M6 2h14a2 2 0 0 1 2 2v12" />
+            </svg>
+          </div>
+          <h3 class="empty-title">No study set generated yet</h3>
+          <p class="empty-desc">
+            Paste your notes or upload a text file above, pick a format, and tap <strong>Build study set</strong>. Or start with our sample notes to try it out.
+          </p>
+          <button type="button" class="secondary-btn" id="empty-try-sample-btn">Try with sample notes</button>
+        </div>
+      </div>
     </section>
 
     <section id="example-output" aria-label="Example study output">
@@ -1675,12 +1781,15 @@
       const workspaceAlert = document.getElementById("workspace-alert");
       const generateBtn = document.getElementById("generate-btn");
       const generateBtnLabel = document.getElementById("generate-btn-label");
+      const generateBtnSpinner = document.getElementById("generate-btn-spinner");
+      const generateBtnArrow = document.getElementById("generate-btn-arrow");
       const aiOutputSection = document.getElementById("ai-output-section");
       const aiOutputEyebrow = document.getElementById("ai-output-eyebrow");
       const aiOutputTitle = document.getElementById("ai-output-title");
       const aiOutputSubtitle = document.getElementById("ai-output-subtitle");
       const aiOutputBody = document.getElementById("ai-output-body");
       const exampleOutputSection = document.getElementById("example-output");
+      const emptyTrySampleBtn = document.getElementById("empty-try-sample-btn");
 
       function updateKeyIndicator() {
         const savedKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
@@ -1758,11 +1867,31 @@
 
       // Sample notes helper
       const notesInput = document.getElementById("notes-input");
-      document.getElementById("load-sample-btn").addEventListener("click", () => {
+      notesInput.addEventListener("input", () => {
+        clearAlert();
+      });
+
+      function fillSampleNotes() {
+        activeInputMode = "paste";
+        tabButtons.forEach((b) => {
+          const active = b.getAttribute("data-input-tab") === "paste";
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        pastePanel.classList.remove("hidden");
+        uploadPanel.classList.add("hidden");
         notesInput.value = sampleNotes;
         clearAlert();
         notesInput.focus();
-      });
+      }
+
+      document.getElementById("load-sample-btn").addEventListener("click", fillSampleNotes);
+      if (emptyTrySampleBtn) {
+        emptyTrySampleBtn.addEventListener("click", () => {
+          fillSampleNotes();
+          notesInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
 
       // File upload preview
       const dropzone = document.getElementById("dropzone");
@@ -2230,10 +2359,11 @@
         aiOutputBody.replaceChildren(stack);
       }
 
-      function renderFriendlyError(message) {
+      function renderFriendlyError(titleText, message, options) {
+        const showSettingsBtn = Boolean(options && options.showSettings);
         aiOutputEyebrow.textContent = "Could not build study set";
-        aiOutputTitle.textContent = "Something went wrong";
-        aiOutputSubtitle.textContent = "Please try generating again.";
+        aiOutputTitle.textContent = titleText || "Something went wrong";
+        aiOutputSubtitle.textContent = "Nothing was lost — your notes are still above.";
 
         const errorCard = document.createElement("div");
         errorCard.className = "ai-error-card";
@@ -2241,11 +2371,26 @@
         const textWrap = document.createElement("div");
         const title = document.createElement("div");
         title.className = "ai-error-title";
-        title.textContent = "Unable to display study cards";
+        title.textContent = titleText || "Unable to display study cards";
         const desc = document.createElement("p");
         desc.className = "ai-error-desc";
         desc.textContent = message;
         textWrap.append(title, desc);
+
+        const actions = document.createElement("div");
+        actions.className = "error-actions";
+
+        if (showSettingsBtn) {
+          const settingsActionBtn = document.createElement("button");
+          settingsActionBtn.type = "button";
+          settingsActionBtn.className = "secondary-btn";
+          settingsActionBtn.textContent = "Open Settings";
+          settingsActionBtn.addEventListener("click", () => {
+            toggleSettings(true);
+            settingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          actions.appendChild(settingsActionBtn);
+        }
 
         const retryBtn = document.createElement("button");
         retryBtn.type = "button";
@@ -2254,26 +2399,77 @@
         retryBtn.addEventListener("click", () => {
           runStudyGeneration();
         });
+        actions.appendChild(retryBtn);
 
-        errorCard.append(textWrap, retryBtn);
+        errorCard.append(textWrap, actions);
         aiOutputBody.replaceChildren(errorCard);
       }
 
       function renderLoadingState() {
+        const formatLabel =
+          selectedFormat === "summary"
+            ? "summary"
+            : selectedFormat === "quiz"
+              ? "quiz"
+              : "flashcards";
         aiOutputEyebrow.textContent = "Working on it";
-        aiOutputTitle.textContent = "Building your " + selectedFormat;
-        aiOutputSubtitle.textContent = "Turning your notes into structured study material...";
+        aiOutputTitle.textContent = "Building your " + formatLabel;
+        aiOutputSubtitle.textContent = "This usually takes just a few seconds.";
 
         const loadingCard = document.createElement("div");
         loadingCard.className = "ai-loading-card";
         const spinner = document.createElement("span");
         spinner.className = "spinner";
         spinner.setAttribute("aria-hidden", "true");
-        const label = document.createElement("span");
-        label.textContent = "Generating with Gemini...";
-        loadingCard.append(spinner, label);
 
+        const copyWrap = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "loading-title";
+        title.textContent = "Gemini is thinking...";
+        const sub = document.createElement("div");
+        sub.className = "loading-sub";
+        sub.textContent = "Reading your notes and creating your " + formatLabel + ".";
+        copyWrap.append(title, sub);
+
+        loadingCard.append(spinner, copyWrap);
         aiOutputBody.replaceChildren(loadingCard);
+      }
+
+      function setGeneratingUi(isLoading) {
+        generateBtn.disabled = isLoading;
+        generateBtnLabel.textContent = isLoading ? "Thinking..." : "Build study set";
+        generateBtnSpinner.classList.toggle("hidden", !isLoading);
+        generateBtnArrow.classList.toggle("hidden", isLoading);
+      }
+
+      function getHumanApiError(status) {
+        if (status === 400 || status === 401 || status === 403) {
+          return {
+            title: "Check your Gemini API key",
+            message:
+              "Your saved key didn't work or doesn't have permission. Open Settings to double-check it, then try again.",
+            showSettings: true
+          };
+        }
+        if (status === 429) {
+          return {
+            title: "Too many requests right now",
+            message: "Gemini is a little busy at the moment. Wait a few seconds and tap Retry.",
+            showSettings: false
+          };
+        }
+        if (status >= 500) {
+          return {
+            title: "Gemini had a temporary hiccup",
+            message: "Google's service ran into a brief issue on its side. Wait a moment and tap Retry.",
+            showSettings: false
+          };
+        }
+        return {
+          title: "Couldn't complete the request",
+          message: "Something didn't go as planned while talking to Gemini. Please tap Retry to try again.",
+          showSettings: false
+        };
       }
 
       async function runStudyGeneration() {
@@ -2283,7 +2479,7 @@
         if (!apiKey) {
           toggleSettings(true);
           showAlert(
-            'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
+            'Add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above to get started.'
           );
           return;
         }
@@ -2294,21 +2490,37 @@
         } else if (uploadedFileText.trim()) {
           notesText = uploadedFileText.trim();
         } else if (uploadedFileName) {
-          showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
+          showAlert(
+            "PDF and Word files can't be read directly in the browser yet. Copy and paste the text from your file, or upload a .txt or .md file."
+          );
           return;
         }
 
         if (!notesText) {
-          showAlert("Please paste your notes or upload a text file first.");
+          showAlert("Please paste your notes or upload a text file before building a study set.");
+          if (activeInputMode === "paste") {
+            notesInput.focus();
+          }
+          return;
+        }
+
+        const wordCount = notesText.split(/\s+/).filter(Boolean).length;
+        if (notesText.length < 30 || wordCount < 5) {
+          showAlert(
+            "Your notes are a bit too short to build helpful study material. Add at least a few sentences or bullet points, then try again."
+          );
+          if (activeInputMode === "paste") {
+            notesInput.focus();
+          }
           return;
         }
 
         const prompt = buildPrompt(selectedFormat, notesText);
 
-        generateBtn.disabled = true;
-        generateBtnLabel.textContent = "Generating...";
+        setGeneratingUi(true);
         renderLoadingState();
         aiOutputSection.classList.remove("hidden");
+        aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
 
         try {
           const response = await fetch(GEMINI_ENDPOINT, {
@@ -2322,13 +2534,19 @@
             })
           });
 
-          const data = await response.json();
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (_jsonErr) {
+            data = null;
+          }
 
           if (!response.ok) {
-            const errMsg =
-              (data && data.error && data.error.message) ||
-              "Gemini returned status " + response.status + ".";
-            throw new Error(errMsg);
+            const friendly = getHumanApiError(response.status);
+            renderFriendlyError(friendly.title, friendly.message, {
+              showSettings: friendly.showSettings
+            });
+            return;
           }
 
           const rawText =
@@ -2341,7 +2559,11 @@
             data.candidates[0].content.parts[0].text;
 
           if (!rawText) {
-            throw new Error("Gemini returned an empty response.");
+            renderFriendlyError(
+              "No study items returned",
+              "Gemini didn't send back any study content for those notes. Tap Retry or try adding a little more detail."
+            );
+            return;
           }
 
           let structured;
@@ -2349,9 +2571,9 @@
             structured = parseStructuredResponse(selectedFormat, rawText);
           } catch (_parseErr) {
             renderFriendlyError(
-              "Gemini's reply wasn't formatted cleanly enough to turn into study items. Click Retry to ask again."
+              "Couldn't format those study cards",
+              "Gemini's reply wasn't formatted cleanly enough to display. Tap Retry to try again."
             );
-            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
             return;
           }
 
@@ -2364,17 +2586,14 @@
           }
 
           exampleOutputSection.classList.add("hidden");
-          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (err) {
-          renderFriendlyError(
-            "We couldn't reach Gemini right now (" +
-              (err.message || "network error") +
-              "). Check your API key or connection and try again."
-          );
-          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (_networkErr) {
+          const offlineMessage =
+            typeof navigator !== "undefined" && navigator.onLine === false
+              ? "You appear to be offline. Reconnect to the internet and tap Retry."
+              : "Couldn't reach Gemini right now. Check your internet connection and tap Retry.";
+          renderFriendlyError("Connection issue", offlineMessage);
         } finally {
-          generateBtn.disabled = false;
-          generateBtnLabel.textContent = "Build study set";
+          setGeneratingUi(false);
         }
       }
 
