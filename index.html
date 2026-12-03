@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Buddy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -298,770 +296,952 @@
     }
 
     .raw-response-card {
-      background-color: var(--surface);
-      border: 1px solid var(--accent-border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
 
-    .raw-response-text {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-family: inherit;
-      font-size: 0.9375rem;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    /* Main Layout */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 40px 24px 72px;
-    }
-
-    .hero {
-      max-width: 620px;
-      margin-bottom: 32px;
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .hero p {
-      font-size: 1.0625rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Workspace Card */
-    .workspace-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 52px;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .step-label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .step-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Source Tabs */
-    .segmented-tabs {
-      display: inline-flex;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background-color: var(--surface);
-      color: var(--accent);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .input-panel {
-      margin-bottom: 28px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .notes-textarea {
-      width: 100%;
-      min-height: 170px;
-      resize: vertical;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background-color: var(--surface-subtle);
-      padding: 16px 18px;
-      font-size: 0.9375rem;
-      line-height: 1.6;
-      color: var(--text);
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .notes-textarea::placeholder {
-      color: var(--text-muted);
-    }
-
-    .notes-textarea:focus {
-      outline: none;
-      background-color: var(--surface);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .input-helper-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .helper-hint {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    .text-action-btn {
-      border: none;
-      background: transparent;
-      color: var(--accent);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 2px;
-    }
-
-    .text-action-btn:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
-
-    /* Upload Dropzone */
-    .dropzone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      background-color: var(--surface-subtle);
-      padding: 36px 24px;
-      text-align: center;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .dropzone-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .dropzone-title {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .dropzone-sub {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .browse-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .browse-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .file-pill {
-      margin-top: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-
-    .file-remove {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      padding: 2px;
-      border-radius: 4px;
-    }
-
-    .file-remove:hover {
-      color: var(--text);
-    }
-
-    /* Format Picker */
-    .format-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .format-option {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      gap: 10px;
-      padding: 18px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      background-color: var(--surface);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .format-option:hover {
-      border-color: var(--border-strong);
-      background-color: var(--surface-subtle);
-    }
-
-    .format-option.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .format-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background-color: var(--surface-subtle);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .format-option.active .format-icon {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .format-title {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .format-desc {
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    /* Action Row */
-    .workspace-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-note {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    .primary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background-color: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 12px 22px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 44px;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .primary-btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .primary-btn:active {
-      transform: translateY(1px);
-    }
-
-    /* Example Output Section */
-    .preview-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .preview-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .preview-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .preview-subtitle {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .topic-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    /* Study Cards (Flashcards) */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .study-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .study-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .card-toggle {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .card-toggle:hover {
-      color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .card-question {
-      font-size: 1.0625rem;
-      font-weight: 600;
-      line-height: 1.45;
-      color: var(--text);
-    }
-
-    .card-answer-wrap {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .card-answer-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .card-answer {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .card-answer.masked {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* Summary View */
-    .summary-stack {
-      display: grid;
-      gap: 18px;
-    }
-
-    .summary-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .summary-card h3 {
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .summary-card p {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .summary-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .summary-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .summary-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background-color: var(--accent);
-      margin-top: 9px;
-      flex-shrink: 0;
-    }
-
-    .terms-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .term-box {
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .term-box dt {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .term-box dd {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Quiz View */
-    .quiz-stack {
-      display: grid;
-      gap: 18px;
-    }
-
-    .quiz-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .quiz-question {
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--text);
-      margin: 12px 0 16px;
-      line-height: 1.45;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .quiz-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
-      color: var(--text);
-      font-size: 0.9375rem;
-      cursor: pointer;
-      min-height: 44px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .quiz-option:hover {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .quiz-option.correct {
-      border-color: var(--success-border);
-      background-color: var(--success-bg);
-      color: var(--success-text);
-      font-weight: 500;
-    }
-
-    .quiz-option.incorrect {
-      border-color: var(--error-border);
-      background-color: var(--error-bg);
-      color: var(--error-text);
-    }
-
-    .option-letter {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .quiz-option.correct .option-letter {
-      background-color: #ffffff;
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-
-    .quiz-option.incorrect .option-letter {
-      background-color: #ffffff;
-      border-color: var(--error-border);
-      color: var(--error-text);
-    }
-
-    .quiz-feedback {
-      margin-top: 14px;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      padding-left: 2px;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 760px) {
-      .format-grid,
-      .cards-grid,
-      .terms-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .topbar-inner {
-        padding: 14px 18px;
+      .ai-loading-card,
+      .ai-error-card {
+        background-color: var(--surface);
+        border: 1px solid var(--accent-border);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 28px 24px;
+        box-shadow: var(--shadow-sm);
       }
 
-      .topbar-note {
-        display: none;
-      }
-
-      .container {
-        padding: 28px 18px 56px;
-      }
-
-      .hero h1 {
-        font-size: 1.625rem;
-      }
-
-      .hero p {
+      .ai-loading-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--text-secondary);
         font-size: 0.9375rem;
+        font-weight: 500;
       }
 
-      .workspace-card {
-        padding: 20px 18px;
-        border-radius: 16px;
-        margin-bottom: 40px;
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        border: 2.5px solid var(--accent-soft);
+        border-top-color: var(--accent);
+        animation: spin 0.75s linear infinite;
+        flex-shrink: 0;
       }
 
-      .segmented-tabs {
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .ai-error-card {
+        border-color: var(--error-border);
+        background-color: var(--error-bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .ai-error-title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--error-text);
+        margin-bottom: 4px;
+      }
+
+      .ai-error-desc {
+        font-size: 0.875rem;
+        color: var(--error-text);
+        line-height: 1.5;
+      }
+
+      .retry-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background-color: var(--surface);
+        border: 1px solid var(--error-border);
+        color: var(--error-text);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        min-height: 40px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .retry-btn:hover {
+        background-color: #ffffff;
+        border-color: var(--error-text);
+      }
+
+      /* Interactive Flip Flashcards */
+      .flip-card {
+        perspective: 1000px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        text-align: left;
         width: 100%;
+        cursor: pointer;
       }
 
-      .tab-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 9px 10px;
+      .flip-card:focus-visible {
+        outline: none;
       }
 
-      .primary-btn {
-        width: 100%;
+      .flip-card:focus-visible .flip-face {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
       }
 
-      .study-card,
-      .summary-card,
-      .quiz-card,
-      .settings-panel,
-      .raw-response-card {
-        padding: 20px 18px;
+      .flip-inner {
+        display: grid;
+        transform-style: preserve-3d;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        min-height: 220px;
       }
 
-      .settings-row {
+      .flip-card.is-flipped .flip-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-face {
+        grid-area: 1 / 1;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
+        justify-content: space-between;
+        gap: 18px;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
 
-      .settings-input {
-        min-width: 0;
-      }
-    }
+      .raw-response-text {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: inherit;
+
+        .flip-card:hover .flip-face {
+          border-color: var(--border-strong);
+          box-shadow: var(--shadow-md);
+        }
+
+        .flip-face-back {
+          transform: rotateY(180deg);
+          background-color: var(--accent-soft);
+          border-color: var(--accent-border);
+        }
+
+        .flip-face-back:hover {
+          border-color: var(--accent);
+        }
+
+        .card-counter {
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--text-muted);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .flip-face-back .card-tag {
+          background-color: var(--accent);
+          color: #ffffff;
+        }
+
+        .flip-face-back .card-counter {
+          color: var(--accent);
+        }
+
+        .flip-body-text {
+          font-size: 1.0625rem;
+          font-weight: 600;
+          line-height: 1.5;
+          color: var(--text);
+        }
+
+        .flip-face-back .flip-body-text {
+          font-size: 0.9375rem;
+          line-height: 1.65;
+          font-weight: 500;
+          line-height: 1.6;
+          color: var(--text);
+        }
+
+        .flip-hint {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          color: var(--text-muted);
+        }
+
+        .flip-face-back .flip-hint {
+          color: var(--accent);
+        }
+
+        /* Main Layout */
+        .container {
+          max-width: 960px;
+          margin: 0 auto;
+          padding: 40px 24px 72px;
+        }
+
+        .hero {
+          max-width: 620px;
+          margin-bottom: 32px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          line-height: 1.2;
+          margin-bottom: 10px;
+          color: var(--text);
+        }
+
+        .hero p {
+          font-size: 1.0625rem;
+          color: var(--text-secondary);
+          line-height: 1.55;
+        }
+
+        /* Workspace Card */
+        .workspace-card {
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 28px;
+          box-shadow: var(--shadow-md);
+          margin-bottom: 52px;
+        }
+
+        .step-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 16px;
+        }
+
+        .step-label {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--text);
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .step-badge {
+          width: 22px;
+          height: 22px;
+          border-radius: 999px;
+          background-color: var(--accent-soft);
+          color: var(--accent);
+          font-size: 0.75rem;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        /* Source Tabs */
+        .segmented-tabs {
+          display: inline-flex;
+          background-color: var(--surface-subtle);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          padding: 4px;
+          gap: 4px;
+        }
+
+        .tab-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          border: none;
+          background: transparent;
+          color: var(--text-secondary);
+          font-size: 0.875rem;
+          font-weight: 500;
+          padding: 8px 14px;
+          border-radius: 7px;
+          cursor: pointer;
+          transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .tab-btn:hover {
+          color: var(--text);
+        }
+
+        .tab-btn.active {
+          background-color: var(--surface);
+          color: var(--accent);
+          font-weight: 600;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .input-panel {
+          margin-bottom: 28px;
+        }
+
+        .hidden {
+          display: none !important;
+        }
+
+        .notes-textarea {
+          width: 100%;
+          min-height: 170px;
+          resize: vertical;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          background-color: var(--surface-subtle);
+          padding: 16px 18px;
+          font-size: 0.9375rem;
+          line-height: 1.6;
+          color: var(--text);
+          transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .notes-textarea::placeholder {
+          color: var(--text-muted);
+        }
+
+        .notes-textarea:focus {
+          outline: none;
+          background-color: var(--surface);
+          border-color: var(--accent);
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .input-helper-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          margin-top: 10px;
+          flex-wrap: wrap;
+        }
+
+        .helper-hint {
+          font-size: 0.8125rem;
+          color: var(--text-muted);
+        }
+
+        .text-action-btn {
+          border: none;
+          background: transparent;
+          color: var(--accent);
+          font-size: 0.8125rem;
+          font-weight: 600;
+          cursor: pointer;
+          padding: 4px 2px;
+        }
+
+        .text-action-btn:hover {
+          color: var(--accent-hover);
+          text-decoration: underline;
+        }
+
+        /* Upload Dropzone */
+        .dropzone {
+          border: 1.5px dashed var(--border-strong);
+          border-radius: var(--radius-md);
+          background-color: var(--surface-subtle);
+          padding: 36px 24px;
+          text-align: center;
+          transition: border-color 0.15s ease, background-color 0.15s ease;
+          cursor: pointer;
+        }
+
+        .dropzone:hover,
+        .dropzone.dragover {
+          border-color: var(--accent);
+          background-color: var(--accent-soft);
+        }
+
+        .dropzone-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          color: var(--accent);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 12px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .dropzone-title {
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 4px;
+        }
+
+        .dropzone-sub {
+          font-size: 0.8125rem;
+          color: var(--text-muted);
+          margin-bottom: 14px;
+        }
+
+        .browse-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background-color: var(--surface);
+          border: 1px solid var(--border-strong);
+          color: var(--text);
+          font-size: 0.875rem;
+          font-weight: 500;
+          padding: 8px 16px;
+          border-radius: var(--radius-sm);
+          cursor: pointer;
+          transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .browse-btn:hover {
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+
+        .file-pill {
+          margin-top: 14px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background-color: var(--accent-soft);
+          border: 1px solid var(--accent-border);
+          color: var(--text);
+          padding: 8px 12px;
+          border-radius: var(--radius-sm);
+          font-size: 0.875rem;
+          font-weight: 500;
+        }
+
+        .file-remove {
+          border: none;
+          background: transparent;
+          color: var(--text-secondary);
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          padding: 2px;
+          border-radius: 4px;
+        }
+
+        .file-remove:hover {
+          color: var(--text);
+        }
+
+        /* Format Picker */
+        .format-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+          margin-bottom: 24px;
+        }
+
+        .format-option {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+          gap: 10px;
+          padding: 18px;
+          border: 1.5px solid var(--border);
+          border-radius: var(--radius-md);
+          background-color: var(--surface);
+          cursor: pointer;
+          transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .format-option:hover {
+          border-color: var(--border-strong);
+          background-color: var(--surface-subtle);
+        }
+
+        .format-option.active {
+          border-color: var(--accent);
+          background-color: var(--accent-soft);
+          box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .format-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          background-color: var(--surface-subtle);
+          color: var(--text-secondary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .format-option.active .format-icon {
+          background-color: var(--accent);
+          color: #ffffff;
+        }
+
+        .format-title {
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 2px;
+        }
+
+        .format-desc {
+          font-size: 0.8125rem;
+          color: var(--text-secondary);
+          line-height: 1.45;
+        }
+
+        /* Action Row */
+        .workspace-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          padding-top: 20px;
+          border-top: 1px solid var(--border);
+        }
+
+        .footer-note {
+          font-size: 0.8125rem;
+          color: var(--text-muted);
+        }
+
+        .primary-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background-color: var(--accent);
+          color: #ffffff;
+          border: none;
+          border-radius: var(--radius-sm);
+          padding: 12px 22px;
+          font-size: 0.9375rem;
+          font-weight: 600;
+          cursor: pointer;
+          min-height: 44px;
+          transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .primary-btn:hover {
+          background-color: var(--accent-hover);
+        }
+
+        .primary-btn:active {
+          transform: translateY(1px);
+        }
+
+        /* Example Output Section */
+        .preview-header {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 22px;
+        }
+
+        .preview-eyebrow {
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--accent);
+          margin-bottom: 6px;
+        }
+
+        .preview-title {
+          font-size: 1.375rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--text);
+        }
+
+        .preview-subtitle {
+          font-size: 0.9375rem;
+          color: var(--text-secondary);
+          margin-top: 4px;
+        }
+
+        .topic-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border-radius: 999px;
+          background-color: var(--surface-subtle);
+          border: 1px solid var(--border);
+          font-size: 0.8125rem;
+          font-weight: 500;
+          color: var(--text-secondary);
+        }
+
+        /* Study Cards (Flashcards) */
+        .cards-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+        }
+
+        .study-card {
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 18px;
+          box-shadow: var(--shadow-sm);
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .study-card:hover {
+          border-color: var(--border-strong);
+          box-shadow: var(--shadow-md);
+        }
+
+        .card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .card-tag {
+          display: inline-block;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background-color: var(--accent-soft);
+          color: var(--accent);
+          font-size: 0.75rem;
+          font-weight: 600;
+        }
+
+        .card-toggle {
+          border: none;
+          background: transparent;
+          color: var(--text-muted);
+          font-size: 0.8125rem;
+          font-weight: 500;
+          cursor: pointer;
+          padding: 4px 6px;
+          border-radius: 6px;
+          transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .card-toggle:hover {
+          color: var(--accent);
+          background-color: var(--accent-soft);
+        }
+
+        .card-question {
+          font-size: 1.0625rem;
+          font-weight: 600;
+          line-height: 1.45;
+          color: var(--text);
+        }
+
+        .card-answer-wrap {
+          border-top: 1px solid var(--border);
+          padding-top: 16px;
+        }
+
+        .card-answer-label {
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+          margin-bottom: 6px;
+        }
+
+        .card-answer {
+          font-size: 0.9375rem;
+          color: var(--text-secondary);
+          line-height: 1.6;
+        }
+
+        .card-answer.masked {
+          color: var(--text-muted);
+          font-style: italic;
+        }
+
+        /* Summary View */
+        .summary-stack {
+          display: grid;
+          gap: 18px;
+        }
+
+        .summary-card {
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 26px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .summary-card h3 {
+          font-size: 1.0625rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 12px;
+        }
+
+        .summary-card p {
+          font-size: 0.9375rem;
+          color: var(--text-secondary);
+          line-height: 1.65;
+        }
+
+        .summary-list {
+          list-style: none;
+          display: grid;
+          gap: 12px;
+        }
+
+        .summary-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          font-size: 0.9375rem;
+          color: var(--text-secondary);
+          line-height: 1.6;
+        }
+
+        .summary-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 999px;
+          background-color: var(--accent);
+          margin-top: 9px;
+          flex-shrink: 0;
+        }
+
+        .terms-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+
+        .term-box {
+          background-color: var(--surface-subtle);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          padding: 16px;
+        }
+
+        .term-box dt {
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 4px;
+        }
+
+        .term-box dd {
+          font-size: 0.875rem;
+          color: var(--text-secondary);
+          line-height: 1.55;
+        }
+
+        /* Quiz View */
+        .quiz-stack {
+          display: grid;
+          gap: 18px;
+        }
+
+        .quiz-card {
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 24px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-question {
+          font-size: 1.0625rem;
+          font-weight: 600;
+          color: var(--text);
+          margin: 12px 0 16px;
+          line-height: 1.45;
+        }
+
+        .quiz-options {
+          display: grid;
+          gap: 10px;
+        }
+
+        .quiz-option {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          text-align: left;
+          padding: 12px 14px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          background-color: var(--surface);
+          color: var(--text);
+          font-size: 0.9375rem;
+          cursor: pointer;
+          min-height: 44px;
+          transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .quiz-option:hover {
+          border-color: var(--accent);
+          background-color: var(--accent-soft);
+        }
+
+        .quiz-option.correct {
+          border-color: var(--success-border);
+          background-color: var(--success-bg);
+          color: var(--success-text);
+          font-weight: 500;
+        }
+
+        .quiz-option.incorrect {
+          border-color: var(--error-border);
+          background-color: var(--error-bg);
+          color: var(--error-text);
+        }
+
+        .option-letter {
+          width: 26px;
+          height: 26px;
+          border-radius: 7px;
+          background-color: var(--surface-subtle);
+          border: 1px solid var(--border);
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--text-secondary);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .quiz-option.correct .option-letter {
+          background-color: #ffffff;
+          border-color: var(--success-border);
+          color: var(--success-text);
+        }
+
+        .quiz-option.incorrect .option-letter {
+          background-color: #ffffff;
+          border-color: var(--error-border);
+          color: var(--error-text);
+        }
+
+        .quiz-feedback {
+          margin-top: 14px;
+          font-size: 0.875rem;
+          color: var(--text-secondary);
+          line-height: 1.5;
+          padding-left: 2px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 760px) {
+
+          .format-grid,
+          .cards-grid,
+          .terms-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .topbar-inner {
+            padding: 14px 18px;
+          }
+
+          .topbar-note {
+            display: none;
+          }
+
+          .container {
+            padding: 28px 18px 56px;
+          }
+
+          .hero h1 {
+            font-size: 1.625rem;
+          }
+
+          .hero p {
+            font-size: 0.9375rem;
+          }
+
+          .workspace-card {
+            padding: 20px 18px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+          }
+
+          .segmented-tabs {
+            width: 100%;
+          }
+
+          .tab-btn {
+            flex: 1;
+            justify-content: center;
+            padding: 9px 10px;
+          }
+
+          .primary-btn {
+            width: 100%;
+          }
+
+          .study-card,
+          .summary-card,
+          .quiz-card,
+          .settings-panel,
+          .raw-response-card {
+
+            .flip-face,
+            .ai-loading-card,
+            .ai-error-card {
+              padding: 20px 18px;
+            }
+
+            .settings-row {
+              flex-direction: column;
+              align-items: stretch;
+            }
+
+            .settings-input {
+              min-width: 0;
+            }
+          }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
@@ -1070,10 +1250,13 @@
       </a>
       <div class="topbar-actions">
         <span class="topbar-note">Gemini 3.5 Flash Lite</span>
-        <button type="button" class="settings-btn" id="settings-toggle-btn" aria-expanded="false" aria-controls="settings-panel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="settings-btn" id="settings-toggle-btn" aria-expanded="false"
+          aria-controls="settings-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
           <span>Settings</span>
           <span class="settings-dot" id="settings-dot" aria-hidden="true"></span>
@@ -1089,24 +1272,21 @@
           <h2 class="settings-title">Gemini API Key</h2>
           <p class="settings-sub">
             Get a free key from
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>
+            <a href="https://aistudio.google.com/apikey" target="_blank"
+              rel="noopener noreferrer">aistudio.google.com/apikey</a>
           </p>
         </div>
         <button type="button" class="settings-close" id="settings-close-btn" aria-label="Close settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
       <div class="settings-row">
-        <input
-          type="password"
-          id="api-key-input"
-          class="settings-input"
-          placeholder="Paste your Gemini API key..."
-          autocomplete="off"
-        />
+        <input type="password" id="api-key-input" class="settings-input" placeholder="Paste your Gemini API key..."
+          autocomplete="off" />
         <button type="button" class="primary-btn" id="save-key-btn">Save key</button>
         <button type="button" class="secondary-btn" id="clear-key-btn">Clear</button>
       </div>
@@ -1117,7 +1297,8 @@
     </section>
     <section class="hero">
       <h1>Turn your notes into clear study sets</h1>
-      <p>Paste class notes or upload a document, then choose whether you want a concise summary, flashcards, or a quick practice quiz.</p>
+      <p>Paste class notes or upload a document, then choose whether you want a concise summary, flashcards, or a quick
+        practice quiz.</p>
     </section>
 
     <section class="workspace-card" aria-label="Create study material">
@@ -1129,14 +1310,16 @@
 
         <div class="segmented-tabs" role="tablist" aria-label="Input method">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-input-tab="paste">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
               <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
             </svg>
             Paste notes
           </button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-input-tab="upload">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
@@ -1147,11 +1330,8 @@
       </div>
 
       <div class="input-panel" id="panel-paste">
-        <textarea
-          id="notes-input"
-          class="notes-textarea"
-          placeholder="Paste your lecture notes, reading highlights, or outline here..."
-        ></textarea>
+        <textarea id="notes-input" class="notes-textarea"
+          placeholder="Paste your lecture notes, reading highlights, or outline here..."></textarea>
         <div class="input-helper-row">
           <span class="helper-hint">Supports plain text, bullet points, or messy lecture notes.</span>
           <button type="button" class="text-action-btn" id="load-sample-btn">Insert sample notes</button>
@@ -1162,7 +1342,8 @@
         <div class="dropzone" id="dropzone">
           <input type="file" id="file-input" class="hidden" accept=".txt,.md,.pdf,.doc,.docx" />
           <div class="dropzone-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
               <line x1="12" y1="18" x2="12" y2="12" />
@@ -1175,13 +1356,15 @@
 
           <div class="hidden" id="file-preview-wrap">
             <span class="file-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
               </svg>
               <span id="file-name"></span>
               <button type="button" class="file-remove" id="file-remove-btn" aria-label="Remove selected file">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
@@ -1201,7 +1384,8 @@
       <div class="format-grid" role="radiogroup" aria-label="Study format">
         <button type="button" class="format-option" role="radio" aria-checked="false" data-format="summary">
           <span class="format-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="8" y1="6" x2="21" y2="6" />
               <line x1="8" y1="12" x2="21" y2="12" />
               <line x1="8" y1="18" x2="21" y2="18" />
@@ -1218,7 +1402,8 @@
 
         <button type="button" class="format-option active" role="radio" aria-checked="true" data-format="flashcards">
           <span class="format-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="6" width="16" height="14" rx="2" />
               <path d="M6 2h14a2 2 0 0 1 2 2v12" />
             </svg>
@@ -1231,7 +1416,8 @@
 
         <button type="button" class="format-option" role="radio" aria-checked="false" data-format="quiz">
           <span class="format-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
               <line x1="12" y1="17" x2="12.01" y2="17" />
@@ -1246,9 +1432,11 @@
 
       <div class="workspace-footer">
         <span class="footer-note" id="footer-note">Powered by Gemini (raw text preview)</span>
+        <span class="footer-note" id="footer-note">Powered by Gemini</span>
         <button type="button" class="primary-btn" id="generate-btn">
           <span id="generate-btn-label">Build study set</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -1258,194 +1446,221 @@
     </section>
 
     <section class="ai-output-section hidden" id="ai-output-section" aria-label="Gemini raw output">
-      <div class="preview-header">
-        <div>
-          <div class="preview-eyebrow" id="ai-output-eyebrow">Gemini response</div>
-          <h2 class="preview-title">Raw AI Output</h2>
-          <p class="preview-subtitle">Unformatted response from gemini-3.5-flash-lite.</p>
+      <section class="ai-output-section hidden" id="ai-output-section" aria-label="Generated study set">
+        <div class="preview-header">
+          <div>
+            <div class="preview-eyebrow" id="ai-output-eyebrow">Gemini response</div>
+            <h2 class="preview-title">Raw AI Output</h2>
+            <p class="preview-subtitle">Unformatted response from gemini-3.5-flash-lite.</p>
+            <div class="preview-eyebrow" id="ai-output-eyebrow">Generated flashcards</div>
+            <h2 class="preview-title" id="ai-output-title">Your Study Set</h2>
+            <p class="preview-subtitle" id="ai-output-subtitle">Click any card to flip between question and answer.</p>
+          </div>
+          <span class="topic-chip" id="ai-output-chip">Gemini 3.5 Flash Lite</span>
         </div>
-      </div>
-      <div class="raw-response-card">
-        <pre class="raw-response-text" id="ai-raw-output"></pre>
-      </div>
-    </section>
-
-    <section id="example-output" aria-label="Example study output">
-      <div class="preview-header">
-        <div>
-          <div class="preview-eyebrow" id="preview-eyebrow">Example flashcards</div>
-          <h2 class="preview-title" id="preview-title">Human Memory &amp; Learning</h2>
-          <p class="preview-subtitle" id="preview-subtitle">Sample study cards generated from introductory psychology lecture notes.</p>
+        <div class="raw-response-card">
+          <pre class="raw-response-text" id="ai-raw-output"></pre>
         </div>
-        <span class="topic-chip">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
-          Psychology 101
-        </span>
-      </div>
+        <div id="ai-output-body"></div>
+      </section>
 
-      <!-- Flashcards Example -->
-      <div id="view-flashcards" class="cards-grid">
-        <article class="study-card">
+      <section id="example-output" aria-label="Example study output">
+        <div class="preview-header">
           <div>
-            <div class="card-top">
-              <span class="card-tag">Working Memory</span>
-              <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
-            </div>
-            <h3 class="card-question" style="margin-top: 14px;">Why does chunking expand how much information working memory can hold?</h3>
+            <div class="preview-eyebrow" id="preview-eyebrow">Example flashcards</div>
+            <h2 class="preview-title" id="preview-title">Human Memory &amp; Learning</h2>
+            <p class="preview-subtitle" id="preview-subtitle">Sample study cards generated from introductory psychology
+              lecture notes.</p>
           </div>
-          <div class="card-answer-wrap">
-            <div class="card-answer-label">Answer</div>
-            <p class="card-answer" data-answer-text="Grouping individual items into meaningful units reduces cognitive load, letting you hold roughly four coherent chunks instead of disconnected pieces.">
-              Grouping individual items into meaningful units reduces cognitive load, letting you hold roughly four coherent chunks instead of disconnected pieces.
+          <span class="topic-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Psychology 101
+          </span>
+        </div>
+
+        <!-- Flashcards Example -->
+        <div id="view-flashcards" class="cards-grid">
+          <article class="study-card">
+            <div>
+              <div class="card-top">
+                <span class="card-tag">Working Memory</span>
+                <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+              </div>
+              <h3 class="card-question" style="margin-top: 14px;">Why does chunking expand how much information working
+                memory can hold?</h3>
+            </div>
+            <div class="card-answer-wrap">
+              <div class="card-answer-label">Answer</div>
+              <p class="card-answer"
+                data-answer-text="Grouping individual items into meaningful units reduces cognitive load, letting you hold roughly four coherent chunks instead of disconnected pieces.">
+                Grouping individual items into meaningful units reduces cognitive load, letting you hold roughly four
+                coherent chunks instead of disconnected pieces.
+              </p>
+            </div>
+          </article>
+
+          <article class="study-card">
+            <div>
+              <div class="card-top">
+                <span class="card-tag">Consolidation</span>
+                <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+              </div>
+              <h3 class="card-question" style="margin-top: 14px;">What role does the hippocampus play when forming new
+                long-term memories?</h3>
+            </div>
+            <div class="card-answer-wrap">
+              <div class="card-answer-label">Answer</div>
+              <p class="card-answer"
+                data-answer-text="It binds recent experiences together temporarily and replays them during rest and sleep so cortical networks can store them permanently.">
+                It binds recent experiences together temporarily and replays them during rest and sleep so cortical
+                networks can store them permanently.
+              </p>
+            </div>
+          </article>
+
+          <article class="study-card">
+            <div>
+              <div class="card-top">
+                <span class="card-tag">Encoding</span>
+                <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+              </div>
+              <h3 class="card-question" style="margin-top: 14px;">How does elaborative rehearsal differ from simple
+                maintenance rehearsal?</h3>
+            </div>
+            <div class="card-answer-wrap">
+              <div class="card-answer-label">Answer</div>
+              <p class="card-answer"
+                data-answer-text="Maintenance rehearsal repeats facts verbatim to keep them active briefly, whereas elaborative rehearsal links new ideas to existing knowledge for deeper recall.">
+                Maintenance rehearsal repeats facts verbatim to keep them active briefly, whereas elaborative rehearsal
+                links new ideas to existing knowledge for deeper recall.
+              </p>
+            </div>
+          </article>
+
+          <article class="study-card">
+            <div>
+              <div class="card-top">
+                <span class="card-tag">Retrieval</span>
+                <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+              </div>
+              <h3 class="card-question" style="margin-top: 14px;">What is the testing effect in cognitive psychology?
+              </h3>
+            </div>
+            <div class="card-answer-wrap">
+              <div class="card-answer-label">Answer</div>
+              <p class="card-answer"
+                data-answer-text="Actively pulling information out of memory strengthens future recall far more effectively than passively rereading the same notes.">
+                Actively pulling information out of memory strengthens future recall far more effectively than passively
+                rereading the same notes.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Summary Example -->
+        <div id="view-summary" class="summary-stack hidden">
+          <article class="summary-card">
+            <h3>Core Overview</h3>
+            <p>
+              Human memory operates across three connected stages: brief sensory registration, capacity-limited working
+              memory, and durable long-term storage. Moving material from short-term attention into lasting recall
+              depends on meaningful encoding, spaced sleep-supported consolidation, and practice retrieving concepts
+              without cues.
             </p>
-          </div>
-        </article>
+          </article>
 
-        <article class="study-card">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">Consolidation</span>
-              <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+          <article class="summary-card">
+            <h3>Key Takeaways</h3>
+            <ul class="summary-list">
+              <li>
+                <span class="summary-dot" aria-hidden="true"></span>
+                <span>Working memory holds a small number of active items for seconds unless refreshed or organized into
+                  familiar chunks.</span>
+              </li>
+              <li>
+                <span class="summary-dot" aria-hidden="true"></span>
+                <span>Connecting new concepts to prior examples creates multiple retrieval pathways compared with rote
+                  repetition.</span>
+              </li>
+              <li>
+                <span class="summary-dot" aria-hidden="true"></span>
+                <span>Deep slow-wave sleep supports hippocampal replay, stabilizing fragile daytime learning across the
+                  neocortex.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="summary-card">
+            <h3>Essential Terms</h3>
+            <dl class="terms-grid">
+              <div class="term-box">
+                <dt>Episodic Memory</dt>
+                <dd>Autobiographical recall of specific events tied to a time and place.</dd>
+              </div>
+              <div class="term-box">
+                <dt>Semantic Memory</dt>
+                <dd>General factual knowledge, concepts, and vocabulary independent of personal context.</dd>
+              </div>
+              <div class="term-box">
+                <dt>Spacing Effect</dt>
+                <dd>Improved long-term retention when study sessions are distributed over days rather than crammed.</dd>
+              </div>
+              <div class="term-box">
+                <dt>Retrieval Cue</dt>
+                <dd>A related word, context, or prompt that helps trigger a stored memory trace.</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- Quiz Example -->
+        <div id="view-quiz" class="quiz-stack hidden">
+          <article class="quiz-card">
+            <span class="card-tag">Memory Systems</span>
+            <h3 class="quiz-question">Which study strategy takes best advantage of the testing effect?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" data-correct="false">
+                <span class="option-letter">A</span>
+                <span>Highlighting key sentences in a chapter three times in a row</span>
+              </button>
+              <button type="button" class="quiz-option" data-correct="true">
+                <span class="option-letter">B</span>
+                <span>Closing your notes and writing down everything you remember, then checking gaps</span>
+              </button>
+              <button type="button" class="quiz-option" data-correct="false">
+                <span class="option-letter">C</span>
+                <span>Copying lecture slides word-for-word into a clean notebook</span>
+              </button>
             </div>
-            <h3 class="card-question" style="margin-top: 14px;">What role does the hippocampus play when forming new long-term memories?</h3>
-          </div>
-          <div class="card-answer-wrap">
-            <div class="card-answer-label">Answer</div>
-            <p class="card-answer" data-answer-text="It binds recent experiences together temporarily and replays them during rest and sleep so cortical networks can store them permanently.">
-              It binds recent experiences together temporarily and replays them during rest and sleep so cortical networks can store them permanently.
-            </p>
-          </div>
-        </article>
+            <p class="quiz-feedback hidden"></p>
+          </article>
 
-        <article class="study-card">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">Encoding</span>
-              <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
+          <article class="quiz-card">
+            <span class="card-tag">Consolidation</span>
+            <h3 class="quiz-question">A student learns a list of anatomy terms and remembers them better after a full
+              night of rest. Which process explains this?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" data-correct="false">
+                <span class="option-letter">A</span>
+                <span>Sensory adaptation in the visual cortex</span>
+              </button>
+              <button type="button" class="quiz-option" data-correct="false">
+                <span class="option-letter">B</span>
+                <span>Proactive interference from older terms</span>
+              </button>
+              <button type="button" class="quiz-option" data-correct="true">
+                <span class="option-letter">C</span>
+                <span>Sleep-dependent memory consolidation</span>
+              </button>
             </div>
-            <h3 class="card-question" style="margin-top: 14px;">How does elaborative rehearsal differ from simple maintenance rehearsal?</h3>
-          </div>
-          <div class="card-answer-wrap">
-            <div class="card-answer-label">Answer</div>
-            <p class="card-answer" data-answer-text="Maintenance rehearsal repeats facts verbatim to keep them active briefly, whereas elaborative rehearsal links new ideas to existing knowledge for deeper recall.">
-              Maintenance rehearsal repeats facts verbatim to keep them active briefly, whereas elaborative rehearsal links new ideas to existing knowledge for deeper recall.
-            </p>
-          </div>
-        </article>
-
-        <article class="study-card">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">Retrieval</span>
-              <button type="button" class="card-toggle" data-toggle-answer>Hide answer</button>
-            </div>
-            <h3 class="card-question" style="margin-top: 14px;">What is the testing effect in cognitive psychology?</h3>
-          </div>
-          <div class="card-answer-wrap">
-            <div class="card-answer-label">Answer</div>
-            <p class="card-answer" data-answer-text="Actively pulling information out of memory strengthens future recall far more effectively than passively rereading the same notes.">
-              Actively pulling information out of memory strengthens future recall far more effectively than passively rereading the same notes.
-            </p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Summary Example -->
-      <div id="view-summary" class="summary-stack hidden">
-        <article class="summary-card">
-          <h3>Core Overview</h3>
-          <p>
-            Human memory operates across three connected stages: brief sensory registration, capacity-limited working memory, and durable long-term storage. Moving material from short-term attention into lasting recall depends on meaningful encoding, spaced sleep-supported consolidation, and practice retrieving concepts without cues.
-          </p>
-        </article>
-
-        <article class="summary-card">
-          <h3>Key Takeaways</h3>
-          <ul class="summary-list">
-            <li>
-              <span class="summary-dot" aria-hidden="true"></span>
-              <span>Working memory holds a small number of active items for seconds unless refreshed or organized into familiar chunks.</span>
-            </li>
-            <li>
-              <span class="summary-dot" aria-hidden="true"></span>
-              <span>Connecting new concepts to prior examples creates multiple retrieval pathways compared with rote repetition.</span>
-            </li>
-            <li>
-              <span class="summary-dot" aria-hidden="true"></span>
-              <span>Deep slow-wave sleep supports hippocampal replay, stabilizing fragile daytime learning across the neocortex.</span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="summary-card">
-          <h3>Essential Terms</h3>
-          <dl class="terms-grid">
-            <div class="term-box">
-              <dt>Episodic Memory</dt>
-              <dd>Autobiographical recall of specific events tied to a time and place.</dd>
-            </div>
-            <div class="term-box">
-              <dt>Semantic Memory</dt>
-              <dd>General factual knowledge, concepts, and vocabulary independent of personal context.</dd>
-            </div>
-            <div class="term-box">
-              <dt>Spacing Effect</dt>
-              <dd>Improved long-term retention when study sessions are distributed over days rather than crammed.</dd>
-            </div>
-            <div class="term-box">
-              <dt>Retrieval Cue</dt>
-              <dd>A related word, context, or prompt that helps trigger a stored memory trace.</dd>
-            </div>
-          </dl>
-        </article>
-      </div>
-
-      <!-- Quiz Example -->
-      <div id="view-quiz" class="quiz-stack hidden">
-        <article class="quiz-card">
-          <span class="card-tag">Memory Systems</span>
-          <h3 class="quiz-question">Which study strategy takes best advantage of the testing effect?</h3>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option" data-correct="false">
-              <span class="option-letter">A</span>
-              <span>Highlighting key sentences in a chapter three times in a row</span>
-            </button>
-            <button type="button" class="quiz-option" data-correct="true">
-              <span class="option-letter">B</span>
-              <span>Closing your notes and writing down everything you remember, then checking gaps</span>
-            </button>
-            <button type="button" class="quiz-option" data-correct="false">
-              <span class="option-letter">C</span>
-              <span>Copying lecture slides word-for-word into a clean notebook</span>
-            </button>
-          </div>
-          <p class="quiz-feedback hidden"></p>
-        </article>
-
-        <article class="quiz-card">
-          <span class="card-tag">Consolidation</span>
-          <h3 class="quiz-question">A student learns a list of anatomy terms and remembers them better after a full night of rest. Which process explains this?</h3>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option" data-correct="false">
-              <span class="option-letter">A</span>
-              <span>Sensory adaptation in the visual cortex</span>
-            </button>
-            <button type="button" class="quiz-option" data-correct="false">
-              <span class="option-letter">B</span>
-              <span>Proactive interference from older terms</span>
-            </button>
-            <button type="button" class="quiz-option" data-correct="true">
-              <span class="option-letter">C</span>
-              <span>Sleep-dependent memory consolidation</span>
-            </button>
-          </div>
-          <p class="quiz-feedback hidden"></p>
-        </article>
-      </div>
-    </section>
+            <p class="quiz-feedback hidden"></p>
+          </article>
+        </div>
+      </section>
   </main>
 
   <script>
@@ -1482,6 +1697,10 @@
       const aiOutputSection = document.getElementById("ai-output-section");
       const aiOutputEyebrow = document.getElementById("ai-output-eyebrow");
       const aiRawOutput = document.getElementById("ai-raw-output");
+      const aiOutputTitle = document.getElementById("ai-output-title");
+      const aiOutputSubtitle = document.getElementById("ai-output-subtitle");
+      const aiOutputBody = document.getElementById("ai-output-body");
+      const exampleOutputSection = document.getElementById("example-output");
 
       function updateKeyIndicator() {
         const savedKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
@@ -1674,126 +1893,558 @@
       function buildPrompt(format, notes) {
         if (format === "summary") {
           return "Turn my notes into a short summary:\n\n" + notes;
+          return (
+            "Turn my notes into a short, clear study summary. " +
+            "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
+            '{ "overview": "...", "takeaways": ["..."], "terms": [{ "term": "...", "definition": "..." }] }\n\n' +
+            "Notes:\n" +
+            notes
+          );
         }
         if (format === "quiz") {
           return "Turn my notes into a quiz:\n\n" + notes;
+          return (
+            "Turn my notes into a multiple-choice quiz. " +
+            "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
+            '[{ "question": "...", "options": ["...", "...", "..."], "answerIndex": 0, "explanation": "..." }]\n\n' +
+            "Notes:\n" +
+            notes
+          );
         }
         return "Turn my notes into a set of flashcards:\n\n" + notes;
+        return (
+          "Turn my notes into a set of study flashcards. " +
+          "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
+          '[{ "q": "...", "a": "..." }]\n\n' +
+          "Notes:\n" +
+          notes
+        );
       }
 
       generateBtn.addEventListener("click", async () => {
-        clearAlert();
-
-        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-        if (!apiKey) {
-          toggleSettings(true);
-          showAlert(
-            'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
-          );
-          return;
+        function stripCodeFences(text) {
+          let cleaned = String(text || "").trim();
+          cleaned = cleaned.replace(/^```(?:json)?\s*/i, "");
+          cleaned = cleaned.replace(/\s*```$/i, "");
+          return cleaned.trim();
         }
 
-        let notesText = "";
-        if (activeInputMode === "paste") {
-          notesText = notesInput.value.trim();
-        } else if (uploadedFileText.trim()) {
-          notesText = uploadedFileText.trim();
-        } else if (uploadedFileName) {
-          showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
-          return;
+        function parseStructuredResponse(format, rawText) {
+          const cleaned = stripCodeFences(rawText);
+          const parsed = JSON.parse(cleaned);
+
+          if (format === "flashcards") {
+            if (!Array.isArray(parsed)) {
+              throw new Error("Expected an array of flashcards.");
+            }
+            const cards = parsed.filter(
+              (item) =>
+                item &&
+                typeof item.q === "string" &&
+                item.q.trim() &&
+                typeof item.a === "string" &&
+                item.a.trim()
+            );
+            if (cards.length === 0) {
+              throw new Error("No valid flashcards found.");
+            }
+            return cards;
+          }
+
+          if (format === "summary") {
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+              throw new Error("Expected a summary object.");
+            }
+            const overview = typeof parsed.overview === "string" ? parsed.overview.trim() : "";
+            const takeaways = Array.isArray(parsed.takeaways)
+              ? parsed.takeaways.filter((t) => typeof t === "string" && t.trim())
+              : [];
+            const terms = Array.isArray(parsed.terms)
+              ? parsed.terms.filter(
+                (t) =>
+                  t &&
+                  typeof t.term === "string" &&
+                  t.term.trim() &&
+                  typeof t.definition === "string" &&
+                  t.definition.trim()
+              )
+              : [];
+            if (!overview && takeaways.length === 0 && terms.length === 0) {
+              throw new Error("Summary contained no usable sections.");
+            }
+            return { overview, takeaways, terms };
+          }
+
+          if (format === "quiz") {
+            if (!Array.isArray(parsed)) {
+              throw new Error("Expected an array of quiz questions.");
+            }
+            const questions = parsed.filter(
+              (item) =>
+                item &&
+                typeof item.question === "string" &&
+                item.question.trim() &&
+                Array.isArray(item.options) &&
+                item.options.length >= 2 &&
+                typeof item.answerIndex === "number" &&
+                item.answerIndex >= 0 &&
+                item.answerIndex < item.options.length
+            );
+            if (questions.length === 0) {
+              throw new Error("No valid quiz questions found.");
+            }
+            return questions;
+          }
+
+          throw new Error("Unknown format.");
         }
 
-        if (!notesText) {
-          showAlert("Please paste your notes or upload a text file first.");
-          return;
+        function createFlipIcon() {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("width", "14");
+          svg.setAttribute("height", "14");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+
+          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          p1.setAttribute("points", "17 1 21 5 17 9");
+          const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p2.setAttribute("d", "M3 11V9a4 4 0 0 1 4-4h14");
+          const p3 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          p3.setAttribute("points", "7 23 3 19 7 15");
+          const p4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p4.setAttribute("d", "M21 13v2a4 4 0 0 1-4 4H3");
+
+          svg.append(p1, p2, p3, p4);
+          return svg;
         }
 
-        const prompt = buildPrompt(selectedFormat, notesText);
+        function renderFlashcards(cards) {
+          aiOutputEyebrow.textContent = "Generated flashcards";
+          aiOutputTitle.textContent = "Your Flashcards";
+          aiOutputSubtitle.textContent = "Click any card to flip between question and answer.";
 
-        generateBtn.disabled = true;
-        generateBtnLabel.textContent = "Generating...";
-        aiOutputEyebrow.textContent = "Gemini response — " + selectedFormat;
-        aiRawOutput.textContent = "Waiting for Gemini...";
-        aiOutputSection.classList.remove("hidden");
+          const grid = document.createElement("div");
+          grid.className = "cards-grid";
+          const total = cards.length;
 
-        try {
-          const response = await fetch(GEMINI_ENDPOINT, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-goog-api-key": apiKey
-            },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            })
+          cards.forEach((item, index) => {
+            const counterText = index + 1 + " / " + total;
+
+            const cardBtn = document.createElement("button");
+            cardBtn.type = "button";
+            cardBtn.className = "flip-card";
+            cardBtn.setAttribute("aria-pressed", "false");
+            cardBtn.setAttribute(
+              "aria-label",
+              "Flashcard " + counterText + ": " + item.q + ". Click to flip."
+            );
+
+            const inner = document.createElement("div");
+            inner.className = "flip-inner";
+
+            // Front face (Question)
+            const front = document.createElement("div");
+            front.className = "flip-face flip-face-front";
+
+            const frontTop = document.createElement("div");
+            frontTop.className = "card-top";
+            const frontTag = document.createElement("span");
+            frontTag.className = "card-tag";
+            frontTag.textContent = "Question";
+            const frontCounter = document.createElement("span");
+            frontCounter.className = "card-counter";
+            frontCounter.textContent = counterText;
+            frontTop.append(frontTag, frontCounter);
+
+            const frontBody = document.createElement("div");
+            frontBody.className = "flip-body-text";
+            frontBody.textContent = item.q.trim();
+
+            const frontHint = document.createElement("span");
+            frontHint.className = "flip-hint";
+            frontHint.appendChild(createFlipIcon());
+            const frontHintText = document.createElement("span");
+            frontHintText.textContent = "Click to flip";
+            frontHint.appendChild(frontHintText);
+
+            front.append(frontTop, frontBody, frontHint);
+
+            // Back face (Answer)
+            const back = document.createElement("div");
+            back.className = "flip-face flip-face-back";
+
+            const backTop = document.createElement("div");
+            backTop.className = "card-top";
+            const backTag = document.createElement("span");
+            backTag.className = "card-tag";
+            backTag.textContent = "Answer";
+            const backCounter = document.createElement("span");
+            backCounter.className = "card-counter";
+            backCounter.textContent = counterText;
+            backTop.append(backTag, backCounter);
+
+            const backBody = document.createElement("div");
+            backBody.className = "flip-body-text";
+            backBody.textContent = item.a.trim();
+
+            const backHint = document.createElement("span");
+            backHint.className = "flip-hint";
+            backHint.appendChild(createFlipIcon());
+            const backHintText = document.createElement("span");
+            backHintText.textContent = "Click to show question";
+            backHint.appendChild(backHintText);
+
+            back.append(backTop, backBody, backHint);
+
+            inner.append(front, back);
+            cardBtn.appendChild(inner);
+
+            cardBtn.addEventListener("click", () => {
+              const flipped = cardBtn.classList.toggle("is-flipped");
+              cardBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
+            });
+
+            grid.appendChild(cardBtn);
           });
 
-          const data = await response.json();
+          aiOutputBody.replaceChildren(grid);
+        }
 
-          if (!response.ok) {
-            const errMsg =
-              (data && data.error && data.error.message) ||
-              "Request failed with status " + response.status;
-            throw new Error(errMsg);
+        function renderSummary(summary) {
+          aiOutputEyebrow.textContent = "Generated summary";
+          aiOutputTitle.textContent = "Your Summary";
+          aiOutputSubtitle.textContent = "Key points and definitions pulled from your notes.";
+
+          const stack = document.createElement("div");
+          stack.className = "summary-stack";
+
+          if (summary.overview) {
+            const overviewCard = document.createElement("article");
+            overviewCard.className = "summary-card";
+            const h3 = document.createElement("h3");
+            h3.textContent = "Overview";
+            const p = document.createElement("p");
+            p.textContent = summary.overview;
+            overviewCard.append(h3, p);
+            stack.appendChild(overviewCard);
           }
 
-          const rawText =
-            data &&
-            data.candidates &&
-            data.candidates[0] &&
-            data.candidates[0].content &&
-            data.candidates[0].content.parts &&
-            data.candidates[0].content.parts[0] &&
-            data.candidates[0].content.parts[0].text;
-
-          if (!rawText) {
-            throw new Error("Gemini returned an empty response.");
+          if (summary.takeaways.length > 0) {
+            const listCard = document.createElement("article");
+            listCard.className = "summary-card";
+            const h3 = document.createElement("h3");
+            h3.textContent = "Key Takeaways";
+            const ul = document.createElement("ul");
+            ul.className = "summary-list";
+            summary.takeaways.forEach((point) => {
+              const li = document.createElement("li");
+              const dot = document.createElement("span");
+              dot.className = "summary-dot";
+              dot.setAttribute("aria-hidden", "true");
+              const span = document.createElement("span");
+              span.textContent = point;
+              li.append(dot, span);
+              ul.appendChild(li);
+            });
+            listCard.append(h3, ul);
+            stack.appendChild(listCard);
           }
 
-          aiRawOutput.textContent = rawText;
-          aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (err) {
-          aiOutputSection.classList.add("hidden");
-          showAlert("Gemini request error: " + (err.message || "Unknown error"));
-        } finally {
-          generateBtn.disabled = false;
-          generateBtnLabel.textContent = "Build study set";
+          if (summary.terms.length > 0) {
+            const termsCard = document.createElement("article");
+            termsCard.className = "summary-card";
+            const h3 = document.createElement("h3");
+            h3.textContent = "Essential Terms";
+            const dl = document.createElement("dl");
+            dl.className = "terms-grid";
+            summary.terms.forEach((item) => {
+              const box = document.createElement("div");
+              box.className = "term-box";
+              const dt = document.createElement("dt");
+              dt.textContent = item.term;
+              const dd = document.createElement("dd");
+              dd.textContent = item.definition;
+              box.append(dt, dd);
+              dl.appendChild(box);
+            });
+            termsCard.append(h3, dl);
+            stack.appendChild(termsCard);
+          }
+
+          aiOutputBody.replaceChildren(stack);
+        }
+
+        function renderQuiz(questions) {
+          aiOutputEyebrow.textContent = "Generated quiz";
+          aiOutputTitle.textContent = "Your Practice Quiz";
+          aiOutputSubtitle.textContent = "Select an option on each card to check your understanding.";
+
+          const stack = document.createElement("div");
+          stack.className = "quiz-stack";
+          const total = questions.length;
+          const letters = ["A", "B", "C", "D", "E"];
+
+          questions.forEach((item, qIndex) => {
+            const card = document.createElement("article");
+            card.className = "quiz-card";
+
+            const top = document.createElement("div");
+            top.className = "card-top";
+            const tag = document.createElement("span");
+            tag.className = "card-tag";
+            tag.textContent = "Question";
+            const counter = document.createElement("span");
+            counter.className = "card-counter";
+            counter.textContent = qIndex + 1 + " / " + total;
+            top.append(tag, counter);
+
+            const h3 = document.createElement("h3");
+            h3.className = "quiz-question";
+            h3.textContent = item.question;
+
+            const optionsWrap = document.createElement("div");
+            optionsWrap.className = "quiz-options";
+
+            const feedback = document.createElement("p");
+            feedback.className = "quiz-feedback hidden";
+
+            item.options.forEach((optText, optIndex) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "quiz-option";
+
+              const letter = document.createElement("span");
+              letter.className = "option-letter";
+              letter.textContent = letters[optIndex] || String(optIndex + 1);
+
+              const label = document.createElement("span");
+              label.textContent = String(optText);
+
+              btn.append(letter, label);
+
+              btn.addEventListener("click", () => {
+                optionsWrap.querySelectorAll(".quiz-option").forEach((o) => {
+                  o.classList.remove("correct", "incorrect");
+                });
+                const isCorrect = optIndex === item.answerIndex;
+                btn.classList.add(isCorrect ? "correct" : "incorrect");
+                feedback.classList.remove("hidden");
+                if (item.explanation && typeof item.explanation === "string") {
+                  feedback.textContent = (isCorrect ? "Correct — " : "Not quite — ") + item.explanation;
+                } else {
+                  feedback.textContent = isCorrect
+                    ? "Correct!"
+                    : "Not quite — try another answer.";
+                }
+              });
+
+              optionsWrap.appendChild(btn);
+            });
+
+            card.append(top, h3, optionsWrap, feedback);
+            stack.appendChild(card);
+          });
+
+          aiOutputBody.replaceChildren(stack);
+        }
+
+        function renderFriendlyError(message) {
+          aiOutputEyebrow.textContent = "Could not build study set";
+          aiOutputTitle.textContent = "Something went wrong";
+          aiOutputSubtitle.textContent = "Please try generating again.";
+
+          const errorCard = document.createElement("div");
+          errorCard.className = "ai-error-card";
+
+          const textWrap = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "ai-error-title";
+          title.textContent = "Unable to display study cards";
+          const desc = document.createElement("p");
+          desc.className = "ai-error-desc";
+          desc.textContent = message;
+          textWrap.append(title, desc);
+
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "retry-btn";
+          retryBtn.textContent = "Retry";
+          retryBtn.addEventListener("click", () => {
+            runStudyGeneration();
+          });
+
+          errorCard.append(textWrap, retryBtn);
+          aiOutputBody.replaceChildren(errorCard);
+        }
+
+        function renderLoadingState() {
+          aiOutputEyebrow.textContent = "Working on it";
+          aiOutputTitle.textContent = "Building your " + selectedFormat;
+          aiOutputSubtitle.textContent = "Turning your notes into structured study material...";
+
+          const loadingCard = document.createElement("div");
+          loadingCard.className = "ai-loading-card";
+          const spinner = document.createElement("span");
+          spinner.className = "spinner";
+          spinner.setAttribute("aria-hidden", "true");
+          const label = document.createElement("span");
+          label.textContent = "Generating with Gemini...";
+          loadingCard.append(spinner, label);
+
+          aiOutputBody.replaceChildren(loadingCard);
+        }
+
+        async function runStudyGeneration() {
+          clearAlert();
+
+          const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+          if (!apiKey) {
+            toggleSettings(true);
+            showAlert(
+              'Please add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> in Settings above.'
+            );
+            return;
+          }
+
+          let notesText = "";
+          if (activeInputMode === "paste") {
+            notesText = notesInput.value.trim();
+          } else if (uploadedFileText.trim()) {
+            notesText = uploadedFileText.trim();
+          } else if (uploadedFileName) {
+            showAlert("Only plain text (.txt, .md) files can be read directly right now. Please paste your notes or upload a .txt/.md file.");
+            return;
+          }
+
+          if (!notesText) {
+            showAlert("Please paste your notes or upload a text file first.");
+            return;
+          }
+
+          const prompt = buildPrompt(selectedFormat, notesText);
+
+          generateBtn.disabled = true;
+          generateBtnLabel.textContent = "Generating...";
+          aiOutputEyebrow.textContent = "Gemini response — " + selectedFormat;
+          aiRawOutput.textContent = "Waiting for Gemini...";
+          renderLoadingState();
+          aiOutputSection.classList.remove("hidden");
+
+          try {
+            const response = await fetch(GEMINI_ENDPOINT, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }]
+              })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              const errMsg =
+                (data && data.error && data.error.message) ||
+                "Request failed with status " + response.status;
+              "Gemini returned status " + response.status + ".";
+              throw new Error(errMsg);
+            }
+
+            const rawText =
+              data &&
+              data.candidates &&
+              data.candidates[0] &&
+              data.candidates[0].content &&
+              data.candidates[0].content.parts &&
+              data.candidates[0].content.parts[0] &&
+              data.candidates[0].content.parts[0].text;
+
+            if (!rawText) {
+              throw new Error("Gemini returned an empty response.");
+            }
+
+            aiRawOutput.textContent = rawText;
+            let structured;
+            try {
+              structured = parseStructuredResponse(selectedFormat, rawText);
+            } catch (_parseErr) {
+              renderFriendlyError(
+                "Gemini's reply wasn't formatted cleanly enough to turn into study items. Click Retry to ask again."
+              );
+              aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+              return;
+            }
+
+            if (selectedFormat === "flashcards") {
+              renderFlashcards(structured);
+            } else if (selectedFormat === "summary") {
+              renderSummary(structured);
+            } else {
+              renderQuiz(structured);
+            }
+
+            exampleOutputSection.classList.add("hidden");
+            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch (err) {
+            aiOutputSection.classList.add("hidden");
+            showAlert("Gemini request error: " + (err.message || "Unknown error"));
+            renderFriendlyError(
+              "We couldn't reach Gemini right now (" +
+              (err.message || "network error") +
+              "). Check your API key or connection and try again."
+            );
+            aiOutputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          } finally {
+            generateBtn.disabled = false;
+            generateBtnLabel.textContent = "Build study set";
+          }
+        });
+    }
+
+      generateBtn.addEventListener("click", runStudyGeneration);
+
+    // Flashcard hide/show toggle
+    document.querySelectorAll("[data-toggle-answer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".study-card");
+        const answerEl = card.querySelector("[data-answer-text]");
+        const isHidden = answerEl.classList.toggle("masked");
+        if (isHidden) {
+          answerEl.textContent = "Answer hidden — click Show answer to reveal.";
+          btn.textContent = "Show answer";
+        } else {
+          answerEl.textContent = answerEl.getAttribute("data-answer-text");
+          btn.textContent = "Hide answer";
         }
       });
+    });
 
-      // Flashcard hide/show toggle
-      document.querySelectorAll("[data-toggle-answer]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const card = btn.closest(".study-card");
-          const answerEl = card.querySelector("[data-answer-text]");
-          const isHidden = answerEl.classList.toggle("masked");
-          if (isHidden) {
-            answerEl.textContent = "Answer hidden — click Show answer to reveal.";
-            btn.textContent = "Show answer";
-          } else {
-            answerEl.textContent = answerEl.getAttribute("data-answer-text");
-            btn.textContent = "Hide answer";
-          }
+    // Quiz option preview feedback
+    document.querySelectorAll(".quiz-card").forEach((card) => {
+      const options = card.querySelectorAll(".quiz-option");
+      const feedback = card.querySelector(".quiz-feedback");
+      options.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          options.forEach((o) => o.classList.remove("correct", "incorrect"));
+          const isCorrect = opt.getAttribute("data-correct") === "true";
+          opt.classList.add(isCorrect ? "correct" : "incorrect");
+          feedback.classList.remove("hidden");
+          feedback.textContent = isCorrect
+            ? "Correct — active retrieval and sleep consolidation directly strengthen long-term recall."
+            : "Not quite — try another choice to check the best-supported mechanism.";
         });
       });
-
-      // Quiz option preview feedback
-      document.querySelectorAll(".quiz-card").forEach((card) => {
-        const options = card.querySelectorAll(".quiz-option");
-        const feedback = card.querySelector(".quiz-feedback");
-        options.forEach((opt) => {
-          opt.addEventListener("click", () => {
-            options.forEach((o) => o.classList.remove("correct", "incorrect"));
-            const isCorrect = opt.getAttribute("data-correct") === "true";
-            opt.classList.add(isCorrect ? "correct" : "incorrect");
-            feedback.classList.remove("hidden");
-            feedback.textContent = isCorrect
-              ? "Correct — active retrieval and sleep consolidation directly strengthen long-term recall."
-              : "Not quite — try another choice to check the best-supported mechanism.";
-          });
-        });
-      });
-    })();
+    });
+    }) ();
   </script>
 </body>
+
 </html>
