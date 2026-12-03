@@ -810,7 +810,7 @@
         /* Format Picker */
         .format-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px;
           margin-bottom: 24px;
         }
@@ -1221,6 +1221,139 @@
           padding-left: 2px;
         }
 
+        /* Learn Mode (Quizlet-style adaptive multiple choice) */
+        .learn-card {
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 26px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .learn-progress-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 12px;
+        }
+
+        .learn-progress-text {
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--text-secondary);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .learn-progress-track {
+          width: 100%;
+          height: 6px;
+          border-radius: 999px;
+          background-color: var(--surface-subtle);
+          border: 1px solid var(--border);
+          overflow: hidden;
+          margin-bottom: 20px;
+        }
+
+        .learn-progress-fill {
+          height: 100%;
+          width: 0%;
+          background-color: var(--accent);
+          border-radius: 999px;
+          transition: width 0.3s ease;
+        }
+
+        .card-tag.review-tag {
+          background-color: #fef3c7;
+          color: #92400e;
+        }
+
+        .learn-option:disabled {
+          cursor: default;
+        }
+
+        .learn-option:disabled:hover {
+          border-color: var(--border);
+          background-color: var(--surface);
+        }
+
+        .learn-option.correct:disabled:hover {
+          border-color: var(--success-border);
+          background-color: var(--success-bg);
+        }
+
+        .learn-option.incorrect:disabled:hover {
+          border-color: var(--error-border);
+          background-color: var(--error-bg);
+        }
+
+        .learn-feedback-box {
+          margin-top: 18px;
+          padding: 14px 16px;
+          border-radius: var(--radius-sm);
+          font-size: 0.875rem;
+          line-height: 1.55;
+          border: 1px solid var(--border);
+          background-color: var(--surface-subtle);
+          color: var(--text-secondary);
+        }
+
+        .learn-feedback-box.is-correct {
+          border-color: var(--success-border);
+          background-color: var(--success-bg);
+          color: var(--success-text);
+        }
+
+        .learn-feedback-box.is-incorrect {
+          border-color: var(--error-border);
+          background-color: var(--error-bg);
+          color: var(--error-text);
+        }
+
+        .learn-actions {
+          margin-top: 18px;
+          display: flex;
+          justify-content: flex-end;
+        }
+
+        .learn-complete-card {
+          background-color: var(--surface);
+          border: 1px solid var(--accent-border);
+          border-radius: var(--radius-lg);
+          padding: 36px 24px;
+          text-align: center;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .learn-complete-icon {
+          width: 52px;
+          height: 52px;
+          border-radius: 16px;
+          background-color: var(--success-bg);
+          border: 1px solid var(--success-border);
+          color: var(--success-text);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 14px;
+        }
+
+        .learn-complete-title {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: var(--text);
+          margin-bottom: 6px;
+        }
+
+        .learn-complete-desc {
+          max-width: 440px;
+          margin: 0 auto 20px;
+          font-size: 0.9375rem;
+          color: var(--text-secondary);
+          line-height: 1.55;
+        }
+
         /* Mobile Responsive */
         @media (max-width: 760px) {
 
@@ -1295,6 +1428,8 @@
       .study-card,
       .summary-card,
       .quiz-card,
+      .learn-card,
+      .learn-complete-card,
       .settings-panel,
       .flip-face,
       .ai-empty-card,
@@ -1508,6 +1643,22 @@
             <div class="format-desc">Multiple-choice questions with brief answer explanations.</div>
           </div>
         </button>
+
+        <button type="button" class="format-option" role="radio" aria-checked="false" data-format="learn">
+          <span class="format-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+          </span>
+          <div>
+            <div class="format-title">Learn</div>
+            <div class="format-desc">Adaptive multiple-choice practice that brings back missed questions.</div>
+          </div>
+        </button>
       </div>
 
       <div class="workspace-footer">
@@ -1530,7 +1681,7 @@
         <div>
           <div class="preview-eyebrow" id="ai-output-eyebrow">Your workspace</div>
           <h2 class="preview-title" id="ai-output-title">Ready to study</h2>
-          <p class="preview-subtitle" id="ai-output-subtitle">Your generated summary, flashcards, or quiz will show up right here.</p>
+          <p class="preview-subtitle" id="ai-output-subtitle">Your generated summary, flashcards, quiz, or learn session will show up right here.</p>
         </div>
         <span class="topic-chip" id="ai-output-chip">Gemini 3.5 Flash Lite</span>
       </div>
@@ -1747,6 +1898,9 @@
             <p class="quiz-feedback hidden"></p>
           </article>
         </div>
+
+        <!-- Learn Example -->
+        <div id="view-learn" class="hidden"></div>
       </section>
   </main>
 
@@ -1954,6 +2108,53 @@
         filePreviewWrap.classList.add("hidden");
       });
 
+      const sampleLearnQuestions = [
+        {
+          question: "Why does chunking expand how much information working memory can hold?",
+          options: [
+            "It bypasses sensory memory completely",
+            "It groups smaller items into meaningful units, reducing cognitive load",
+            "It converts short-term thoughts directly into procedural muscle memory",
+            "It prevents new information from entering the hippocampus"
+          ],
+          answerIndex: 1,
+          explanation: "Grouping individual items into familiar blocks lets working memory hold roughly four coherent chunks."
+        },
+        {
+          question: "Which brain structure temporarily binds recent experiences and replays them during sleep for long-term storage?",
+          options: [
+            "Cerebellum",
+            "Hippocampus",
+            "Medulla",
+            "Visual cortex"
+          ],
+          answerIndex: 1,
+          explanation: "The hippocampus coordinates sleep-dependent consolidation across cortical networks."
+        },
+        {
+          question: "Which strategy creates stronger long-term recall than simple maintenance rehearsal?",
+          options: [
+            "Rereading highlighted definitions several times",
+            "Repeating a term silently without thinking about its meaning",
+            "Elaborative rehearsal that connects new concepts to existing knowledge",
+            "Copying slides word-for-word"
+          ],
+          answerIndex: 2,
+          explanation: "Linking new ideas to prior knowledge builds richer retrieval pathways."
+        },
+        {
+          question: "What does the testing effect demonstrate?",
+          options: [
+            "Actively retrieving answers from memory strengthens recall more than passive review",
+            "Cramming all practice into one night is optimal for semantic memory",
+            "Highlighting text improves recall as much as practice tests",
+            "Working memory lasts indefinitely without attention"
+          ],
+          answerIndex: 0,
+          explanation: "Pulling information out of memory reinforces the neural pathways used to recall it later."
+        }
+      ];
+
       // Format selector & example output switcher
       const formatButtons = document.querySelectorAll("[data-format]");
       const previewViews = {
@@ -1971,6 +2172,11 @@
           el: document.getElementById("view-quiz"),
           eyebrow: "Example quiz",
           subtitle: "Practice questions with immediate feedback based on the same sample notes."
+        },
+        learn: {
+          el: document.getElementById("view-learn"),
+          eyebrow: "Example learn mode",
+          subtitle: "Try answering one question at a time — missed questions return until you master them."
         }
       };
 
@@ -2009,11 +2215,12 @@
             notes
           );
         }
-        if (format === "quiz") {
+        if (format === "quiz" || format === "learn") {
           return (
-            "Turn my notes into a multiple-choice quiz. " +
+            "Turn my notes into a multiple-choice " +
+            (format === "learn" ? "learning practice set with 4 options per question. " : "quiz. ") +
             "Respond with ONLY valid JSON and nothing else, in this exact shape:\n" +
-            '[{ "question": "...", "options": ["...", "...", "..."], "answerIndex": 0, "explanation": "..." }]\n\n' +
+            '[{ "question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..." }]\n\n' +
             "Notes:\n" +
             notes
           );
@@ -2080,7 +2287,7 @@
           return { overview, takeaways, terms };
         }
 
-        if (format === "quiz") {
+        if (format === "quiz" || format === "learn") {
           if (!Array.isArray(parsed)) {
             throw new Error("Expected an array of quiz questions.");
           }
@@ -2359,6 +2566,210 @@
         aiOutputBody.replaceChildren(stack);
       }
 
+      function renderLearnSession(questions, containerEl, updateHeader) {
+        if (updateHeader) {
+          aiOutputEyebrow.textContent = "Learn mode";
+          aiOutputTitle.textContent = "Adaptive Practice";
+          aiOutputSubtitle.textContent =
+            "Answer each question — anything you miss will come back until you master the whole set.";
+        }
+
+        const total = questions.length;
+        const letters = ["A", "B", "C", "D", "E"];
+        let queue = [];
+        let masteredCount = 0;
+        let missedCount = 0;
+
+        function startSession() {
+          queue = questions.map((q) => ({
+            question: q.question,
+            options: q.options,
+            answerIndex: q.answerIndex,
+            explanation: q.explanation,
+            missedBefore: false
+          }));
+          masteredCount = 0;
+          missedCount = 0;
+          renderCurrentQuestion();
+        }
+
+        function createCheckIcon() {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("width", "24");
+          svg.setAttribute("height", "24");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M22 11.08V12a10 10 0 1 1-5.93-9.14");
+          const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          poly.setAttribute("points", "22 4 12 14.01 9 11.01");
+          svg.append(path, poly);
+          return svg;
+        }
+
+        function renderComplete() {
+          const card = document.createElement("div");
+          card.className = "learn-complete-card";
+
+          const iconWrap = document.createElement("div");
+          iconWrap.className = "learn-complete-icon";
+          iconWrap.appendChild(createCheckIcon());
+
+          const title = document.createElement("h3");
+          title.className = "learn-complete-title";
+          title.textContent = "All " + total + " questions mastered";
+
+          const desc = document.createElement("p");
+          desc.className = "learn-complete-desc";
+          desc.textContent =
+            missedCount > 0
+              ? "You worked through " +
+                missedCount +
+                " missed " +
+                (missedCount === 1 ? "question" : "questions") +
+                " and got every single one right."
+              : "You got every question right on the first try.";
+
+          const restartBtn = document.createElement("button");
+          restartBtn.type = "button";
+          restartBtn.className = "primary-btn";
+          restartBtn.textContent = "Practice again";
+          restartBtn.addEventListener("click", startSession);
+
+          card.append(iconWrap, title, desc, restartBtn);
+          containerEl.replaceChildren(card);
+        }
+
+        function renderCurrentQuestion() {
+          if (queue.length === 0) {
+            renderComplete();
+            return;
+          }
+
+          const current = queue[0];
+          const card = document.createElement("article");
+          card.className = "learn-card";
+
+          const progressRow = document.createElement("div");
+          progressRow.className = "learn-progress-row";
+
+          const tag = document.createElement("span");
+          tag.className = current.missedBefore ? "card-tag review-tag" : "card-tag";
+          tag.textContent = current.missedBefore ? "Reviewing missed" : "New question";
+
+          const progressText = document.createElement("span");
+          progressText.className = "learn-progress-text";
+          progressText.textContent = "Mastered " + masteredCount + " / " + total;
+
+          progressRow.append(tag, progressText);
+
+          const track = document.createElement("div");
+          track.className = "learn-progress-track";
+          const fill = document.createElement("div");
+          fill.className = "learn-progress-fill";
+          fill.style.width = Math.round((masteredCount / total) * 100) + "%";
+          track.appendChild(fill);
+
+          const questionEl = document.createElement("h3");
+          questionEl.className = "quiz-question";
+          questionEl.style.marginTop = "0";
+          questionEl.textContent = current.question;
+
+          const optionsWrap = document.createElement("div");
+          optionsWrap.className = "quiz-options";
+
+          const feedbackBox = document.createElement("div");
+          feedbackBox.className = "learn-feedback-box hidden";
+
+          const actionsRow = document.createElement("div");
+          actionsRow.className = "learn-actions hidden";
+
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "primary-btn";
+
+          let answered = false;
+
+          current.options.forEach((optText, optIndex) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-option learn-option";
+
+            const letter = document.createElement("span");
+            letter.className = "option-letter";
+            letter.textContent = letters[optIndex] || String(optIndex + 1);
+
+            const label = document.createElement("span");
+            label.textContent = String(optText);
+
+            btn.append(letter, label);
+
+            btn.addEventListener("click", () => {
+              if (answered) return;
+              answered = true;
+
+              const allButtons = optionsWrap.querySelectorAll(".learn-option");
+              allButtons.forEach((b) => {
+                b.disabled = true;
+              });
+
+              const isCorrect = optIndex === current.answerIndex;
+              queue.shift();
+
+              if (isCorrect) {
+                btn.classList.add("correct");
+                masteredCount += 1;
+                fill.style.width = Math.round((masteredCount / total) * 100) + "%";
+                progressText.textContent = "Mastered " + masteredCount + " / " + total;
+
+                feedbackBox.classList.add("is-correct");
+                feedbackBox.textContent = current.explanation
+                  ? "Correct — " + current.explanation
+                  : "Correct! On to the next one.";
+                nextBtn.textContent = queue.length === 0 ? "Finish session" : "Next question";
+              } else {
+                btn.classList.add("incorrect");
+                if (allButtons[current.answerIndex]) {
+                  allButtons[current.answerIndex].classList.add("correct");
+                }
+                if (!current.missedBefore) {
+                  missedCount += 1;
+                }
+                current.missedBefore = true;
+                const insertIndex = Math.min(2, queue.length);
+                queue.splice(insertIndex, 0, current);
+
+                feedbackBox.classList.add("is-incorrect");
+                const prefix =
+                  "Not quite — we'll bring this question back in a moment.";
+                feedbackBox.textContent = current.explanation
+                  ? prefix + " " + current.explanation
+                  : prefix;
+                nextBtn.textContent = "Continue";
+              }
+
+              feedbackBox.classList.remove("hidden");
+              actionsRow.classList.remove("hidden");
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          nextBtn.addEventListener("click", renderCurrentQuestion);
+          actionsRow.appendChild(nextBtn);
+
+          card.append(progressRow, track, questionEl, optionsWrap, feedbackBox, actionsRow);
+          containerEl.replaceChildren(card);
+        }
+
+        startSession();
+      }
+
       function renderFriendlyError(titleText, message, options) {
         const showSettingsBtn = Boolean(options && options.showSettings);
         aiOutputEyebrow.textContent = "Could not build study set";
@@ -2411,7 +2822,9 @@
             ? "summary"
             : selectedFormat === "quiz"
               ? "quiz"
-              : "flashcards";
+              : selectedFormat === "learn"
+                ? "learn session"
+                : "flashcards";
         aiOutputEyebrow.textContent = "Working on it";
         aiOutputTitle.textContent = "Building your " + formatLabel;
         aiOutputSubtitle.textContent = "This usually takes just a few seconds.";
@@ -2581,6 +2994,8 @@
             renderFlashcards(structured);
           } else if (selectedFormat === "summary") {
             renderSummary(structured);
+          } else if (selectedFormat === "learn") {
+            renderLearnSession(structured, aiOutputBody, true);
           } else {
             renderQuiz(structured);
           }
@@ -2598,6 +3013,9 @@
       }
 
       generateBtn.addEventListener("click", runStudyGeneration);
+
+      // Initialize sample Learn session preview
+      renderLearnSession(sampleLearnQuestions, document.getElementById("view-learn"), false);
 
     // Flashcard hide/show toggle
     document.querySelectorAll("[data-toggle-answer]").forEach((btn) => {
